@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Database, X } from 'lucide-react';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SyllabusEditor } from './syllabus-editor';
 import { TestEditor } from './test-editor';
@@ -20,7 +20,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
         <div className="p-6 bg-[#0f172a] text-white flex justify-between items-center flex-shrink-0">
           <div className="flex items-center gap-3">
             <Database className="text-sky-400" />
-            <h2 className="font-bold font-headline">System Admin</h2>
+            <DialogTitle className="font-bold font-headline text-white">
+              System Admin
+            </DialogTitle>
           </div>
           <button
             onClick={onClose}

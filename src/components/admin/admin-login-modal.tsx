@@ -2,7 +2,13 @@
 
 import React, { useState } from 'react';
 import { Lock } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
@@ -35,12 +41,12 @@ export const AdminLoginModal: React.FC<AdminLoginProps> = ({
           <div className="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mb-4">
             <Lock className="text-sky-600" size={28} />
           </div>
-          <h2 className="text-2xl font-black text-[#0f172a] font-headline">
+          <DialogTitle className="text-2xl font-black text-[#0f172a] font-headline">
             Admin Login
-          </h2>
-          <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">
+          </DialogTitle>
+          <DialogDescription className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">
             Authorized Access Only
-          </p>
+          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleLogin} className="space-y-4">
