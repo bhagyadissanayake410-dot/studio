@@ -19,10 +19,12 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
       id: 'syllabus',
       label: 'න්‍යාය',
       icon: BookText,
-      color: 'bg-sky-600',
+      color: 'text-sky-600',
+      bgColor: 'bg-sky-100',
+      activeBgColor: 'bg-sky-600',
     },
-    { id: 'videos', label: 'වීඩියෝ', icon: Clapperboard, color: 'bg-rose-500' },
-    { id: 'tests', label: 'පරීක්ෂණ', icon: ClipboardCheck, color: 'bg-amber-500' },
+    { id: 'videos', label: 'වීඩියෝ', icon: Clapperboard, color: 'text-rose-500', bgColor: 'bg-rose-100', activeBgColor: 'bg-rose-500' },
+    { id: 'tests', label: 'පරීක්ෂණ', icon: ClipboardCheck, color: 'text-amber-500', bgColor: 'bg-amber-100', activeBgColor: 'bg-amber-500' },
   ];
 
   return (
@@ -32,22 +34,22 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
           key={cat.id}
           onClick={() => onSectionChange(cat.id as 'syllabus' | 'videos' | 'tests')}
           className={cn(
-            'p-4 rounded-[28px] flex flex-col items-center justify-center gap-2 transition-all duration-300 backdrop-blur-md bg-white/20 border border-white/30',
-            'active:scale-95',
+            'p-4 rounded-[28px] flex flex-col items-center justify-center gap-2 transition-all duration-300 bg-card border',
+            'active:scale-95 shadow-sm',
             activeSection === cat.id
-              ? 'ring-2 ring-white/70 bg-white/30'
-              : 'hover:bg-white/30'
+              ? 'border-primary/50 ring-2 ring-primary/20'
+              : 'hover:bg-accent/50'
           )}
         >
           <div
             className={cn(
-              'text-white p-4 rounded-[20px] shadow-lg',
-              cat.color
+              'p-4 rounded-[20px] transition-colors',
+              activeSection === cat.id ? `${cat.activeBgColor} text-white` : `${cat.bgColor} ${cat.color}`
             )}
           >
             <cat.icon />
           </div>
-          <span className="text-xs font-bold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]">{cat.label}</span>
+          <span className="text-xs font-bold text-foreground/80">{cat.label}</span>
         </button>
       ))}
     </div>

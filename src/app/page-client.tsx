@@ -88,18 +88,20 @@ export function PageClient() {
       />
 
       <div className="px-6 -mt-20 relative z-20">
-        <div className="relative rounded-[32px] overflow-hidden shadow-lg">
+        <div className="rounded-[32px] overflow-hidden shadow-lg">
             <HeroCarousel />
-            <div className="absolute inset-0 flex items-center justify-center p-4">
-                <CategorySwitcher
-                    activeSection={activeSection}
-                    onSectionChange={setActiveSection}
-                />
-            </div>
         </div>
       </div>
+      
+      <div className="px-6 mt-6">
+        <CategorySwitcher
+            activeSection={activeSection}
+            onSectionChange={setActiveSection}
+        />
+      </div>
 
-      <main className="px-6 mt-8 space-y-4 relative z-10">
+
+      <main className="px-6 mt-6 space-y-4 relative z-10">
         {dataLoading ? (
           <div className="space-y-4">
             <Skeleton className="h-24 w-full rounded-[30px]" />

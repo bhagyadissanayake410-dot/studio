@@ -2,21 +2,21 @@
   "placeholderImages": [
     {
       "id": "hero-1",
-      "description": "A student studying economics.",
-      "imageUrl": "https://images.unsplash.com/photo-1614492898637-435e0f87cef8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxlY29ub21pY3MlMjBzdHVkZW50fGVufDB8fHx8MTc2OTk3OTY0MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "economics student"
+      "description": "A group of students collaborating and learning together.",
+      "imageUrl": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGxlYXJuaW5nfGVufDB8fHx8MTc3MDA3MTU4MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "students learning"
     },
     {
       "id": "hero-2",
-      "description": "A classroom with a teacher.",
-      "imageUrl": "https://images.unsplash.com/photo-1544191046-397b734b0891?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxlZHVjYXRpb24lMjBjbGFzc3Jvb218ZW58MHx8fHwxNzY5OTA2MDYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "education classroom"
+      "description": "Students studying together in a bright, modern library.",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkeSUyMGdyb3VwfGVufDB8fHx8MTc3MDA3MTYxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "study group"
     },
     {
       "id": "hero-3",
-      "description": "Abstract representation of economic charts.",
-      "imageUrl": "https://images.unsplash.com/photo-1734942718935-4f08020d70c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlY29ub21pY3MlMjBjaGFydHN8ZW58MHx8fHwxNzY5OTc5NjQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "economics charts"
+      "description": "A university lecture hall focused on an economics class.",
+      "imageUrl": "https://images.unsplash.com/photo-1571260899104-646db413c3b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlY29ub21pY3MlMjBjbGFzc3Jvb218ZW58MHx8fHwxNzcwMDcxNTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "economics classroom"
     }
   ]
 }
