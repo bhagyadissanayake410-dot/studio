@@ -16,6 +16,7 @@ import { AdminPanel } from '@/components/admin/admin-panel';
 import { ContentViewer } from '@/components/content-viewer';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PaymentModal } from '@/components/payment/payment-modal';
+import { HeroCarousel } from '@/components/hero-carousel';
 
 type ActiveContent = Topic & {
   mode: 'video' | 'theory' | 'short' | 'revision';
@@ -86,14 +87,19 @@ export function PageClient() {
         onAdminClick={() => setShowAdminLogin(true)}
       />
 
-      <div className="px-6 -mt-10 relative z-20">
-        <CategorySwitcher
-          activeSection={activeSection}
-          onSectionChange={setActiveSection}
-        />
+      <div className="px-6 -mt-20 relative z-20">
+        <div className="relative rounded-[32px] overflow-hidden shadow-lg">
+            <HeroCarousel />
+            <div className="absolute inset-0 flex items-center justify-center p-4">
+                <CategorySwitcher
+                    activeSection={activeSection}
+                    onSectionChange={setActiveSection}
+                />
+            </div>
+        </div>
       </div>
 
-      <main className="px-6 mt-12 space-y-4 relative z-10">
+      <main className="px-6 mt-8 space-y-4 relative z-10">
         {dataLoading ? (
           <div className="space-y-4">
             <Skeleton className="h-24 w-full rounded-[30px]" />

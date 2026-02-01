@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "A student studying economics.",
+      "imageUrl": "https://images.unsplash.com/photo-1614492898637-435e0f87cef8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxlY29ub21pY3MlMjBzdHVkZW50fGVufDB8fHx8MTc2OTk3OTY0MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "economics student"
+    },
+    {
+      "id": "hero-2",
+      "description": "A classroom with a teacher.",
+      "imageUrl": "https://images.unsplash.com/photo-1544191046-397b734b0891?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxlZHVjYXRpb24lMjBjbGFzc3Jvb218ZW58MHx8fHwxNzY5OTA2MDYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "education classroom"
+    },
+    {
+      "id": "hero-3",
+      "description": "Abstract representation of economic charts.",
+      "imageUrl": "https://images.unsplash.com/photo-1734942718935-4f08020d70c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxlY29ub21pY3MlMjBjaGFydHN8ZW58MHx8fHwxNzY5OTc5NjQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "economics charts"
+    }
+  ]
 }

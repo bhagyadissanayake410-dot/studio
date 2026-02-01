@@ -26,17 +26,17 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
   ];
 
   return (
-    <div className="grid grid-cols-3 gap-4">
+    <div className="grid grid-cols-3 gap-4 w-full">
       {categories.map((cat) => (
         <button
           key={cat.id}
           onClick={() => onSectionChange(cat.id as 'syllabus' | 'videos' | 'tests')}
           className={cn(
-            'p-5 rounded-[32px] flex flex-col items-center gap-2 transition-all duration-300 bg-background',
+            'p-4 rounded-[28px] flex flex-col items-center justify-center gap-2 transition-all duration-300 backdrop-blur-md bg-white/20 border border-white/30',
             'active:scale-95',
             activeSection === cat.id
-              ? 'shadow-[5px_5px_10px_hsl(var(--border)),_-5px_-5px_10px_hsl(var(--card))]'
-              : 'shadow-[inset_4px_4px_8px_hsl(var(--border)),_inset_-4px_-4px_8px_hsl(var(--card))] opacity-80'
+              ? 'ring-2 ring-white/70 bg-white/30'
+              : 'hover:bg-white/30'
           )}
         >
           <div
@@ -47,7 +47,7 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
           >
             <cat.icon />
           </div>
-          <span className="text-xs font-bold text-slate-700">{cat.label}</span>
+          <span className="text-xs font-bold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.5)]">{cat.label}</span>
         </button>
       ))}
     </div>
