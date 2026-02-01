@@ -80,10 +80,10 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
             <CreditCard className="text-green-600" size={28} />
           </div>
-          <DialogTitle className="text-2xl font-black text-[#0f172a] font-headline">
+          <DialogTitle className="text-2xl font-black text-foreground font-headline">
             Complete Your Purchase
           </DialogTitle>
-          <DialogDescription className="text-slate-400 text-xs font-bold mt-1">
+          <DialogDescription className="text-muted-foreground text-xs font-bold mt-1">
             You will be redirected to PayHere to complete the payment.
           </DialogDescription>
         </DialogHeader>
@@ -110,13 +110,13 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
         )}
 
         <div className="space-y-4 my-8">
-           <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl">
-            <span className="font-bold text-slate-600">Item</span>
-            <span className="font-bold text-slate-800 text-right truncate pl-4">{item.title}</span>
+           <div className="flex justify-between items-center bg-muted p-4 rounded-2xl">
+            <span className="font-bold text-muted-foreground">Item</span>
+            <span className="font-bold text-foreground text-right truncate pl-4">{item.title}</span>
           </div>
-          <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl">
-            <span className="font-bold text-slate-600">Total Amount</span>
-            <span className="text-2xl font-black text-[#0f172a]">
+          <div className="flex justify-between items-center bg-muted p-4 rounded-2xl">
+            <span className="font-bold text-muted-foreground">Total Amount</span>
+            <span className="text-2xl font-black text-foreground">
               LKR {item.price}.00
             </span>
           </div>
@@ -144,7 +144,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             type="button"
             onClick={onClose}
             variant="link"
-            className="w-full text-slate-400 text-xs font-bold uppercase py-2"
+            className="w-full text-muted-foreground text-xs font-bold uppercase py-2"
           >
             Cancel
           </Button>

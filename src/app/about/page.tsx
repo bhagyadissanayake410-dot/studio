@@ -22,7 +22,7 @@ export default function AboutPage() {
       </header>
       <main className="p-6 text-center">
         <div className="bg-card p-8 rounded-[40px] shadow-sm flex flex-col items-center">
-            <div className="w-24 h-24 rounded-3xl overflow-hidden bg-slate-100 p-2 border border-slate-200 mb-4">
+            <div className="w-24 h-24 rounded-3xl overflow-hidden bg-muted p-2 border border-border mb-4">
                 <Image
                 src={logoUrl}
                 alt="SK Logo"
@@ -31,49 +31,49 @@ export default function AboutPage() {
                 className="w-full h-full object-cover rounded-xl"
                 />
             </div>
-            <h2 className="text-2xl font-black font-headline text-slate-800">EconMaster SK</h2>
-            <p className="text-slate-500">Version 1.0.0</p>
+            <h2 className="text-2xl font-black font-headline text-foreground">EconMaster SK</h2>
+            <p className="text-muted-foreground">Version 1.0.0</p>
         </div>
 
         <div className="mt-8 space-y-3 text-left">
-            <Link href="/privacy" className="flex items-center gap-4 bg-card p-4 rounded-2xl shadow-sm transition-colors hover:bg-slate-50">
-                <div className="p-3 bg-slate-100 rounded-xl">
-                    <FileText className="text-slate-500"/>
+            <Link href="/privacy" className="flex items-center gap-4 bg-card p-4 rounded-2xl shadow-sm transition-colors hover:bg-accent">
+                <div className="p-3 bg-muted rounded-xl">
+                    <FileText className="text-muted-foreground"/>
                 </div>
                 <div className="flex-1">
-                    <h3 className="font-bold text-slate-800">Privacy Policy</h3>
-                    <p className="text-xs text-slate-500">How we handle your data for AdMob and other services.</p>
+                    <h3 className="font-bold text-foreground">Privacy Policy</h3>
+                    <p className="text-xs text-muted-foreground">How we handle your data for AdMob and other services.</p>
                 </div>
                 <ChevronLeft className="text-slate-400 rotate-180" />
             </Link>
             <div className="flex items-center gap-4 bg-card p-4 rounded-2xl shadow-sm">
-                <div className="p-3 bg-slate-100 rounded-xl">
-                    <Copyright className="text-slate-500"/>
+                <div className="p-3 bg-muted rounded-xl">
+                    <Copyright className="text-muted-foreground"/>
                 </div>
                 <div>
-                    <h3 className="font-bold text-slate-800">Copyright</h3>
-                    <p className="text-xs text-slate-500">&copy; {currentYear} S K Education. All rights reserved.</p>
+                    <h3 className="font-bold text-foreground">Copyright</h3>
+                    <p className="text-xs text-muted-foreground">&copy; {currentYear} S K Education. All rights reserved.</p>
                 </div>
             </div>
              <div className="flex items-center gap-4 bg-card p-4 rounded-2xl shadow-sm">
-                <div className="p-3 bg-slate-100 rounded-xl">
-                    <Code className="text-slate-500"/>
+                <div className="p-3 bg-muted rounded-xl">
+                    <Code className="text-muted-foreground"/>
                 </div>
                 <div>
-                    <h3 className="font-bold text-slate-800">Developer</h3>
-                    <p className="text-xs text-slate-500">Sanjeewa Kanduboda Arachchi | B B & S THECH</p>
+                    <h3 className="font-bold text-foreground">Developer</h3>
+                    <p className="text-xs text-muted-foreground">Sanjeewa Kanduboda Arachchi | B B & S THECH</p>
                 </div>
             </div>
         </div>
 
         <div className="mt-8 text-left bg-card p-6 rounded-2xl shadow-sm">
             <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-slate-100 rounded-xl">
-                    <HelpCircle className="text-slate-500"/>
+                <div className="p-3 bg-muted rounded-xl">
+                    <HelpCircle className="text-muted-foreground"/>
                 </div>
-                <h2 className="font-bold text-base text-slate-800">යෙදුම භාවිතා කරන්නේ කෙසේද? (How to Use)</h2>
+                <h2 className="font-bold text-base text-foreground">යෙදුම භාවිතා කරන්නේ කෙසේද? (How to Use)</h2>
             </div>
-            <div className="text-sm text-slate-700 space-y-4">
+            <div className="text-sm text-muted-foreground space-y-4">
                 <p>
                 මෙම යෙදුම 2026 A/L ආර්ථික විද්‍යාව හදාරන සිසුන් සඳහා නිර්මාණය කර ඇත.
                 </p>

@@ -92,28 +92,28 @@ export const SyllabusEditor = () => {
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center mb-2">
-                <h4 className="font-bold font-headline text-[#0f172a]">{isAdding ? 'Add New Unit' : 'Edit Unit'}</h4>
+                <h4 className="font-bold font-headline text-foreground">{isAdding ? 'Add New Unit' : 'Edit Unit'}</h4>
                 <Button variant="link" onClick={resetForm} className="text-rose-500 h-auto p-0">Cancel</Button>
             </div>
             <div className="grid grid-cols-4 gap-3">
-                <Input type="number" value={unitId} onChange={e => setUnitId(e.target.value)} className="p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="ID" />
-                <Input value={unitTitle} onChange={e => setUnitTitle(e.target.value)} className="col-span-3 p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="Unit Title" />
+                <Input type="number" value={unitId} onChange={e => setUnitId(e.target.value)} className="p-4 bg-muted rounded-2xl text-sm font-bold h-auto" placeholder="ID" />
+                <Input value={unitTitle} onChange={e => setUnitTitle(e.target.value)} className="col-span-3 p-4 bg-muted rounded-2xl text-sm font-bold h-auto" placeholder="Unit Title" />
             </div>
             <div className="space-y-4">
                 <div className="flex justify-between items-center">
-                    <span className="text-xs font-black text-slate-400 uppercase tracking-widest">Sub-topics</span>
-                    <Button variant="link" onClick={addTopicRow} className="text-sky-500 h-auto p-0 text-xs font-bold gap-1"><Plus size={14}/> Add Topic</Button>
+                    <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">Sub-topics</span>
+                    <Button variant="link" onClick={addTopicRow} className="text-primary h-auto p-0 text-xs font-bold gap-1"><Plus size={14}/> Add Topic</Button>
                 </div>
                 {topics.map((topic, idx) => (
-                    <div key={idx} className="p-4 bg-slate-50 border border-slate-200 rounded-3xl space-y-3 relative">
+                    <div key={idx} className="p-4 bg-muted/50 border border-border rounded-3xl space-y-3 relative">
                        <div className="flex gap-2">
-                          <Input placeholder="ID" value={topic.id} onChange={e => handleTopicChange(idx, 'id', e.target.value)} className="w-20 p-2 bg-white rounded-lg text-xs font-bold border h-auto" />
-                          <Input placeholder="Topic Name" value={topic.title} onChange={e => handleTopicChange(idx, 'title', e.target.value)} className="flex-1 p-2 bg-white rounded-lg text-xs font-bold border h-auto" />
+                          <Input placeholder="ID" value={topic.id} onChange={e => handleTopicChange(idx, 'id', e.target.value)} className="w-20 p-2 bg-background rounded-lg text-xs font-bold border h-auto" />
+                          <Input placeholder="Topic Name" value={topic.title} onChange={e => handleTopicChange(idx, 'title', e.target.value)} className="flex-1 p-2 bg-background rounded-lg text-xs font-bold border h-auto" />
                        </div>
                        <div className="grid grid-cols-1 gap-2">
-                        <Input placeholder="Theory PDF URL" value={topic.pdf} onChange={e => handleTopicChange(idx, 'pdf', e.target.value)} className="w-full p-2 bg-white rounded-lg text-xs border h-auto" />
+                        <Input placeholder="Theory PDF URL" value={topic.pdf} onChange={e => handleTopicChange(idx, 'pdf', e.target.value)} className="w-full p-2 bg-background rounded-lg text-xs border h-auto" />
 
-                        <div className="p-2 bg-white rounded-lg border">
+                        <div className="p-2 bg-background rounded-lg border">
                             <Input placeholder="Short Note URL" value={topic.shortNote} onChange={e => handleTopicChange(idx, 'shortNote', e.target.value)} className="w-full p-2 rounded-lg text-xs border-none h-auto mb-2" />
                             <div className="grid grid-cols-2 gap-2">
                                 <Select value={topic.shortNoteStatus || 'Free'} onValueChange={(v: 'Free' | 'Paid') => handleTopicChange(idx, 'shortNoteStatus', v)}>
@@ -129,7 +129,7 @@ export const SyllabusEditor = () => {
                             </div>
                         </div>
 
-                        <div className="p-2 bg-white rounded-lg border">
+                        <div className="p-2 bg-background rounded-lg border">
                             <Input placeholder="Revision Note URL" value={topic.revisionNote} onChange={e => handleTopicChange(idx, 'revisionNote', e.target.value)} className="w-full p-2 rounded-lg text-xs border-none h-auto mb-2" />
                             <div className="grid grid-cols-2 gap-2">
                                 <Select value={topic.revisionNoteStatus || 'Free'} onValueChange={(v: 'Free' | 'Paid') => handleTopicChange(idx, 'revisionNoteStatus', v)}>
@@ -145,15 +145,15 @@ export const SyllabusEditor = () => {
                             </div>
                         </div>
                         
-                        <Input placeholder="Video URL" value={topic.video} onChange={e => handleTopicChange(idx, 'video', e.target.value)} className="w-full p-2 bg-white rounded-lg text-xs border h-auto" />
+                        <Input placeholder="Video URL" value={topic.video} onChange={e => handleTopicChange(idx, 'video', e.target.value)} className="w-full p-2 bg-background rounded-lg text-xs border h-auto" />
                        </div>
-                        <Button variant="ghost" size="icon" onClick={() => removeTopicRow(idx)} className="absolute top-2 right-2 h-7 w-7 text-slate-400 hover:bg-rose-50 hover:text-rose-500">
+                        <Button variant="ghost" size="icon" onClick={() => removeTopicRow(idx)} className="absolute top-2 right-2 h-7 w-7 text-muted-foreground hover:bg-rose-500/10 hover:text-rose-500">
                            <X size={16} />
                         </Button>
                     </div>
                   ))}
             </div>
-            <Button onClick={handleSave} disabled={loading} className="w-full h-auto py-5 bg-[#0f172a] text-white rounded-[25px] font-black shadow-xl text-base">
+            <Button onClick={handleSave} disabled={loading} className="w-full h-auto py-5 bg-[#0f172a] text-white dark:bg-primary dark:text-primary-foreground rounded-[25px] font-black shadow-xl text-base">
                 <Save size={18} className="inline mr-2" /> {loading ? "Saving..." : "Save Unit Data"}
             </Button>
         </div>
@@ -164,23 +164,23 @@ export const SyllabusEditor = () => {
     <div className="space-y-4">
       <Button
         onClick={handleSelectForAdd}
-        className="w-full h-auto p-4 border-2 border-dashed border-sky-200 rounded-2xl text-sky-500 font-bold flex items-center justify-center gap-2 hover:bg-sky-50 bg-transparent shadow-none"
+        className="w-full h-auto p-4 border-2 border-dashed border-primary/20 rounded-2xl text-primary font-bold flex items-center justify-center gap-2 hover:bg-primary/10 bg-transparent shadow-none"
       >
         <Plus size={20} /> Add New Unit
       </Button>
       {units.map((unit) => (
         <div
           key={unit.id}
-          className="p-4 rounded-2xl border border-slate-100 bg-slate-50/50 flex justify-between items-center"
+          className="p-4 rounded-2xl border border-border bg-card/50 flex justify-between items-center"
         >
           <div
             className="flex-1 cursor-pointer"
             onClick={() => handleSelectForEdit(unit)}
           >
-            <span className="text-xs text-slate-400 font-bold">
+            <span className="text-xs text-muted-foreground font-bold">
               ID {unit.id}
             </span>
-            <h4 className="text-sm font-bold text-slate-800">{unit.title}</h4>
+            <h4 className="text-sm font-bold text-foreground">{unit.title}</h4>
           </div>
           <Button
             variant="ghost"
@@ -189,7 +189,7 @@ export const SyllabusEditor = () => {
               window.confirm('Are you sure you want to delete this unit?') &&
               deleteUnit(unit.id)
             }
-            className="text-slate-300 hover:text-rose-500 h-8 w-8"
+            className="text-muted-foreground hover:text-rose-500 h-8 w-8"
           >
             <Trash2 size={18} />
           </Button>

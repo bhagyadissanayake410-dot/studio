@@ -38,13 +38,13 @@ export const AdminLoginModal: React.FC<AdminLoginProps> = ({
     <Dialog open={true} onOpenChange={onClose}>
       <DialogContent className="w-full max-w-sm bg-card rounded-[35px] overflow-hidden shadow-2xl p-8 border-none">
         <DialogHeader className="flex flex-col items-center mb-8">
-          <div className="w-16 h-16 bg-sky-100 rounded-full flex items-center justify-center mb-4">
-            <Lock className="text-sky-600" size={28} />
+          <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-4">
+            <Lock size={28} />
           </div>
-          <DialogTitle className="text-2xl font-black text-[#0f172a] font-headline">
+          <DialogTitle className="text-2xl font-black text-foreground font-headline">
             Admin Login
           </DialogTitle>
-          <DialogDescription className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">
+          <DialogDescription className="text-muted-foreground text-xs font-bold uppercase tracking-widest mt-1">
             Authorized Access Only
           </DialogDescription>
         </DialogHeader>
@@ -55,7 +55,7 @@ export const AdminLoginModal: React.FC<AdminLoginProps> = ({
             placeholder="Username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full p-4 h-auto bg-slate-100 rounded-2xl outline-none font-bold text-slate-700 border-transparent focus-visible:ring-sky-500"
+            className="w-full p-4 h-auto bg-muted rounded-2xl outline-none font-bold text-foreground border-transparent focus-visible:ring-primary"
             required
             autoComplete="username"
           />
@@ -64,7 +64,7 @@ export const AdminLoginModal: React.FC<AdminLoginProps> = ({
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full p-4 h-auto bg-slate-100 rounded-2xl outline-none font-bold text-slate-700 border-transparent focus-visible:ring-sky-500"
+            className="w-full p-4 h-auto bg-muted rounded-2xl outline-none font-bold text-foreground border-transparent focus-visible:ring-primary"
             required
             autoComplete="current-password"
           />
@@ -75,7 +75,7 @@ export const AdminLoginModal: React.FC<AdminLoginProps> = ({
           )}
           <Button
             type="submit"
-            className="w-full py-4 h-auto bg-[#0f172a] text-white rounded-2xl font-black shadow-xl hover:bg-slate-800 transition-colors text-base"
+            className="w-full py-4 h-auto bg-[#0f172a] text-white dark:bg-primary dark:text-primary-foreground rounded-2xl font-black shadow-xl hover:bg-slate-800 dark:hover:bg-primary/90 transition-colors text-base"
           >
             Login Now
           </Button>
@@ -83,7 +83,7 @@ export const AdminLoginModal: React.FC<AdminLoginProps> = ({
             type="button"
             onClick={onClose}
             variant="link"
-            className="w-full text-slate-400 text-xs font-bold uppercase py-2"
+            className="w-full text-muted-foreground text-xs font-bold uppercase py-2"
           >
             Cancel
           </Button>

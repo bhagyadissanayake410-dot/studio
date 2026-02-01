@@ -13,7 +13,7 @@ export function Watermark() {
         alt="Watermark"
         width={500}
         height={500}
-        className="w-[80%] max-w-md opacity-[0.05]"
+        className="w-[80%] max-w-md opacity-[0.05] dark:invert dark:opacity-[0.03]"
         style={{ transform: 'rotate(-15deg)' }}
         unoptimized
       />

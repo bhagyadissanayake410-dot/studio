@@ -83,30 +83,30 @@ export const TestEditor = () => {
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center mb-2">
-                <h4 className="font-bold font-headline text-[#0f172a]">{isAdding ? 'Add New Test' : 'Edit Test'}</h4>
+                <h4 className="font-bold font-headline text-foreground">{isAdding ? 'Add New Test' : 'Edit Test'}</h4>
                 <Button variant="link" onClick={resetForm} className="text-rose-500 h-auto p-0">Cancel</Button>
             </div>
             <div className="grid grid-cols-4 gap-3">
-                <Input type="number" value={testId} onChange={e => setTestId(e.target.value)} className="p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="ID" />
-                <Input value={testTitle} onChange={e => setTestTitle(e.target.value)} className="col-span-3 p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="Test Title" />
+                <Input type="number" value={testId} onChange={e => setTestId(e.target.value)} className="p-4 bg-muted rounded-2xl text-sm font-bold h-auto" placeholder="ID" />
+                <Input value={testTitle} onChange={e => setTestTitle(e.target.value)} className="col-span-3 p-4 bg-muted rounded-2xl text-sm font-bold h-auto" placeholder="Test Title" />
             </div>
-            <Input value={testSub} onChange={e => setTestSub(e.target.value)} className="w-full p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="Subtitle (e.g. ප්‍රශ්න 20)" />
-            <Input value={testLink} onChange={e => setTestLink(e.target.value)} className="w-full p-4 bg-slate-100 rounded-2xl text-sm h-auto" placeholder="Test URL" />
+            <Input value={testSub} onChange={e => setTestSub(e.target.value)} className="w-full p-4 bg-muted rounded-2xl text-sm font-bold h-auto" placeholder="Subtitle (e.g. ප්‍රශ්න 20)" />
+            <Input value={testLink} onChange={e => setTestLink(e.target.value)} className="w-full p-4 bg-muted rounded-2xl text-sm h-auto" placeholder="Test URL" />
             
             <div className="grid grid-cols-2 gap-3">
               <Select value={testStatus} onValueChange={(v: Test['status']) => setTestStatus(v)}>
-                  <SelectTrigger className="w-full p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto border-transparent focus-visible:ring-sky-500"><SelectValue placeholder="Status" /></SelectTrigger>
+                  <SelectTrigger className="w-full p-4 bg-muted rounded-2xl text-sm font-bold h-auto border-transparent focus-visible:ring-primary"><SelectValue placeholder="Status" /></SelectTrigger>
                   <SelectContent>
                       <SelectItem value="Free">Free</SelectItem>
                       <SelectItem value="Paid">Paid</SelectItem>
                   </SelectContent>
               </Select>
               {testStatus === 'Paid' && (
-                  <Input type="number" value={testPrice} onChange={e => setTestPrice(e.target.value)} className="p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="Price (LKR)" />
+                  <Input type="number" value={testPrice} onChange={e => setTestPrice(e.target.value)} className="p-4 bg-muted rounded-2xl text-sm font-bold h-auto" placeholder="Price (LKR)" />
               )}
             </div>
 
-            <Button onClick={handleSave} disabled={loading} className="w-full h-auto py-5 bg-[#0f172a] text-white rounded-[25px] font-black shadow-xl text-base">
+            <Button onClick={handleSave} disabled={loading} className="w-full h-auto py-5 bg-[#0f172a] text-white dark:bg-primary dark:text-primary-foreground rounded-[25px] font-black shadow-xl text-base">
                 <Save size={18} className="inline mr-2" /> {loading ? "Saving..." : "Save Test Data"}
             </Button>
         </div>
@@ -117,23 +117,23 @@ export const TestEditor = () => {
     <div className="space-y-4">
       <Button
         onClick={handleSelectForAdd}
-        className="w-full h-auto p-4 border-2 border-dashed border-sky-200 rounded-2xl text-sky-500 font-bold flex items-center justify-center gap-2 hover:bg-sky-50 bg-transparent shadow-none"
+        className="w-full h-auto p-4 border-2 border-dashed border-primary/20 rounded-2xl text-primary font-bold flex items-center justify-center gap-2 hover:bg-primary/10 bg-transparent shadow-none"
       >
         <Plus size={20} /> Add New Test
       </Button>
       {tests.map((test) => (
         <div
           key={test.id}
-          className="p-4 rounded-2xl border border-slate-100 bg-slate-50/50 flex justify-between items-center"
+          className="p-4 rounded-2xl border border-border bg-card/50 flex justify-between items-center"
         >
           <div
             className="flex-1 cursor-pointer"
             onClick={() => handleSelectForEdit(test)}
           >
-            <span className="text-xs text-slate-400 font-bold">
+            <span className="text-xs text-muted-foreground font-bold">
               ID {test.id}
             </span>
-            <h4 className="text-sm font-bold text-slate-800">{test.title}</h4>
+            <h4 className="text-sm font-bold text-foreground">{test.title}</h4>
           </div>
           <Button
             variant="ghost"
@@ -142,7 +142,7 @@ export const TestEditor = () => {
               window.confirm('Are you sure you want to delete this test?') &&
               deleteTest(test.id)
             }
-            className="text-slate-300 hover:text-rose-500 h-8 w-8"
+            className="text-muted-foreground hover:text-rose-500 h-8 w-8"
           >
             <Trash2 size={18} />
           </Button>

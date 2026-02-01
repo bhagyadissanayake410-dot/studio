@@ -39,22 +39,22 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
           className="flex flex-col flex-grow overflow-hidden"
         >
           <div className="px-6 pt-6 flex-shrink-0">
-            <TabsList className="grid w-full grid-cols-3 bg-slate-100 rounded-2xl h-auto p-2">
+            <TabsList className="grid w-full grid-cols-3 bg-muted rounded-2xl h-auto p-2">
               <TabsTrigger
                 value="syllabus"
-                className="py-3 text-sm font-bold rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-sky-600"
+                className="py-3 text-sm font-bold rounded-xl data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-primary"
               >
                 Syllabus
               </TabsTrigger>
               <TabsTrigger
                 value="tests"
-                className="py-3 text-sm font-bold rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-sky-600"
+                className="py-3 text-sm font-bold rounded-xl data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-primary"
               >
                 Tests
               </TabsTrigger>
               <TabsTrigger
                 value="carousel"
-                className="py-3 text-sm font-bold rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-sky-600"
+                className="py-3 text-sm font-bold rounded-xl data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-primary"
               >
                 Carousel
               </TabsTrigger>

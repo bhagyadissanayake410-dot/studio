@@ -45,18 +45,18 @@ export const ContentViewer: React.FC<ContentViewerProps> = ({
 
   const colors = {
     theory: {
-        bg: 'bg-emerald-50',
-        text: 'text-emerald-500',
+        bg: 'bg-emerald-50 dark:bg-emerald-500/10',
+        text: 'text-emerald-500 dark:text-emerald-400',
         button: 'bg-emerald-500 hover:bg-emerald-600',
     },
     short: {
-        bg: 'bg-sky-50',
-        text: 'text-sky-500',
+        bg: 'bg-sky-50 dark:bg-sky-500/10',
+        text: 'text-sky-500 dark:text-sky-400',
         button: 'bg-sky-500 hover:bg-sky-600',
     },
     revision: {
-        bg: 'bg-purple-50',
-        text: 'text-purple-500',
+        bg: 'bg-purple-50 dark:bg-purple-500/10',
+        text: 'text-purple-500 dark:text-purple-400',
         button: 'bg-purple-500 hover:bg-purple-600',
     },
   };
@@ -75,13 +75,13 @@ export const ContentViewer: React.FC<ContentViewerProps> = ({
             <SheetTitle className="text-xl font-black font-headline">
               {content.title}
             </SheetTitle>
-            <SheetDescription className="text-[10px] font-bold text-sky-500 uppercase mt-1">
+            <SheetDescription className="text-[10px] font-bold text-primary uppercase mt-1">
               {content.mode}
             </SheetDescription>
           </div>
           <button
             onClick={onClose}
-            className="p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors"
+            className="p-2 bg-muted rounded-full hover:bg-accent transition-colors"
           >
             <X size={20} />
           </button>

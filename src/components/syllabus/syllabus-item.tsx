@@ -41,10 +41,10 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
     >
       <AccordionTrigger className="p-6 text-left hover:no-underline transition-all duration-400 ease-jelly hover:bg-accent/50 active:scale-[0.97]">
         <div className="flex items-center gap-5">
-          <div className="w-12 h-12 rounded-xl flex items-center justify-center font-black text-lg bg-slate-100 text-slate-500 flex-shrink-0">
+          <div className="w-12 h-12 rounded-xl flex items-center justify-center font-black text-lg bg-muted text-muted-foreground flex-shrink-0">
             {unit.id}
           </div>
-          <h3 className="font-bold text-[#0f172a] font-headline">{unit.title}</h3>
+          <h3 className="font-bold text-foreground font-headline">{unit.title}</h3>
         </div>
       </AccordionTrigger>
       <AccordionContent>
@@ -52,8 +52,8 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
           {unit.topics?.map((topic, idx) => (
             <div key={idx} className="space-y-3">
               <div className="flex items-center gap-2 px-2">
-                <div className="w-1.5 h-6 bg-sky-500 rounded-full" />
-                <span className="text-sm font-black text-slate-800">
+                <div className="w-1.5 h-6 bg-primary rounded-full" />
+                <span className="text-sm font-black text-foreground">
                   {topic.id} - {topic.title}
                 </span>
               </div>
@@ -61,29 +61,29 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
                 {topic.video && (
                   <button
                     onClick={() => onContentSelect(topic, 'video')}
-                    className="p-4 rounded-2xl flex items-center justify-between transition-all duration-200 ease-in-out text-left col-span-2 bg-slate-50 border hover:bg-rose-50 active:scale-95"
+                    className="p-4 rounded-2xl flex items-center justify-between transition-all duration-200 ease-in-out text-left col-span-2 bg-muted/50 border hover:bg-rose-500/10 active:scale-95"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-lg bg-rose-100 text-rose-500">
+                      <div className="p-2 rounded-lg bg-rose-100 dark:bg-rose-500/10 text-rose-500">
                         <Video size={16} />
                       </div>
-                      <span className="font-bold text-xs">
+                      <span className="font-bold text-xs text-foreground">
                         පාඩම නැරඹීමට (Video)
                       </span>
                     </div>
-                    <ChevronRight size={14} className="text-slate-300" />
+                    <ChevronRight size={14} className="text-muted-foreground" />
                   </button>
                 )}
 
                 {topic.pdf && (
                   <button
                     onClick={() => onContentSelect(topic, 'theory')}
-                    className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-all duration-200 ease-in-out text-left bg-emerald-50/50 border hover:bg-emerald-50 active:scale-95"
+                    className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-all duration-200 ease-in-out text-left bg-emerald-50/50 dark:bg-emerald-500/10 border hover:bg-emerald-500/10 active:scale-95"
                   >
-                    <div className="p-2 rounded-lg bg-emerald-100 text-emerald-600">
+                    <div className="p-2 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
                       <FileText size={16} />
                     </div>
-                    <span className="font-bold text-[10px] uppercase">
+                    <span className="font-bold text-[10px] uppercase text-foreground/80">
                       Theory Note
                     </span>
                   </button>
@@ -98,15 +98,15 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
                     return (
                       <button
                         onClick={() => onContentSelect(topic, 'short')}
-                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-all duration-200 ease-in-out text-left bg-sky-50/50 border hover:bg-sky-50 w-full active:scale-95"
+                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-all duration-200 ease-in-out text-left bg-sky-50/50 dark:bg-sky-500/10 border hover:bg-sky-500/10 w-full active:scale-95"
                       >
                         <div className="flex items-center justify-between w-full">
-                           <div className="p-2 rounded-lg bg-sky-100 text-sky-600">
+                           <div className="p-2 rounded-lg bg-sky-100 dark:bg-sky-500/20 text-sky-600 dark:text-sky-400">
                               <Zap size={16} />
                            </div>
-                           {isPurchased && <span className="text-[10px] font-bold px-2 py-1 rounded-md bg-sky-100 text-sky-700">PURCHASED</span>}
+                           {isPurchased && <span className="text-[10px] font-bold px-2 py-1 rounded-md bg-sky-100 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300">PURCHASED</span>}
                         </div>
-                        <span className="font-bold text-[10px] uppercase">
+                        <span className="font-bold text-[10px] uppercase text-foreground/80">
                           Short Note
                         </span>
                       </button>
@@ -140,15 +140,15 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
                     return (
                       <button
                         onClick={() => onContentSelect(topic, 'revision')}
-                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-all duration-200 ease-in-out text-left bg-purple-50/50 border hover:bg-purple-50 w-full active:scale-95"
+                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-all duration-200 ease-in-out text-left bg-purple-50/50 dark:bg-purple-500/10 border hover:bg-purple-500/10 w-full active:scale-95"
                       >
                         <div className="flex items-center justify-between w-full">
-                           <div className="p-2 rounded-lg bg-purple-100 text-purple-600">
+                           <div className="p-2 rounded-lg bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400">
                               <RefreshCw size={16} />
                            </div>
-                           {isPurchased && <span className="text-[10px] font-bold px-2 py-1 rounded-md bg-purple-100 text-purple-700">PURCHASED</span>}
+                           {isPurchased && <span className="text-[10px] font-bold px-2 py-1 rounded-md bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300">PURCHASED</span>}
                         </div>
-                        <span className="font-bold text-[10px] uppercase">
+                        <span className="font-bold text-[10px] uppercase text-foreground/80">
                           Revision Note
                         </span>
                       </button>

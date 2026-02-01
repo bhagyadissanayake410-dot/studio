@@ -66,23 +66,23 @@ export const ImageEditor = () => {
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center mb-2">
-                <h4 className="font-bold font-headline text-[#0f172a]">{isAdding ? 'Add New Image' : 'Edit Image'}</h4>
+                <h4 className="font-bold font-headline text-foreground">{isAdding ? 'Add New Image' : 'Edit Image'}</h4>
                 <Button variant="link" onClick={resetForm} className="text-rose-500 h-auto p-0">Cancel</Button>
             </div>
             
             <div className="space-y-3">
-                <Input value={currentImage.id || ''} onChange={e => handleFieldChange('id', e.target.value)} className="p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="Unique ID (e.g. hero-4)" />
-                <Input value={currentImage.imageUrl || ''} onChange={e => handleFieldChange('imageUrl', e.target.value)} className="p-4 bg-slate-100 rounded-2xl text-sm h-auto" placeholder="Image URL" />
+                <Input value={currentImage.id || ''} onChange={e => handleFieldChange('id', e.target.value)} className="p-4 bg-muted rounded-2xl text-sm font-bold h-auto" placeholder="Unique ID (e.g. hero-4)" />
+                <Input value={currentImage.imageUrl || ''} onChange={e => handleFieldChange('imageUrl', e.target.value)} className="p-4 bg-muted rounded-2xl text-sm h-auto" placeholder="Image URL" />
                 {currentImage.imageUrl && (
                     <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-muted">
                         <Image src={currentImage.imageUrl} alt="preview" fill className="object-cover" />
                     </div>
                 )}
-                <Input value={currentImage.description || ''} onChange={e => handleFieldChange('description', e.target.value)} className="p-4 bg-slate-100 rounded-2xl text-sm h-auto" placeholder="Description (for accessibility)" />
-                <Input value={currentImage.imageHint || ''} onChange={e => handleFieldChange('imageHint', e.target.value)} className="p-4 bg-slate-100 rounded-2xl text-sm h-auto" placeholder="AI Hint (e.g. 'study group')" />
+                <Input value={currentImage.description || ''} onChange={e => handleFieldChange('description', e.target.value)} className="p-4 bg-muted rounded-2xl text-sm h-auto" placeholder="Description (for accessibility)" />
+                <Input value={currentImage.imageHint || ''} onChange={e => handleFieldChange('imageHint', e.target.value)} className="p-4 bg-muted rounded-2xl text-sm h-auto" placeholder="AI Hint (e.g. 'study group')" />
             </div>
 
-            <Button onClick={handleSave} disabled={loading} className="w-full h-auto py-5 bg-[#0f172a] text-white rounded-[25px] font-black shadow-xl text-base">
+            <Button onClick={handleSave} disabled={loading} className="w-full h-auto py-5 bg-[#0f172a] text-white dark:bg-primary dark:text-primary-foreground rounded-[25px] font-black shadow-xl text-base">
                 <Save size={18} className="inline mr-2" /> {loading ? "Saving..." : "Save Image Data"}
             </Button>
         </div>
@@ -93,14 +93,14 @@ export const ImageEditor = () => {
     <div className="space-y-4">
       <Button
         onClick={handleSelectForAdd}
-        className="w-full h-auto p-4 border-2 border-dashed border-sky-200 rounded-2xl text-sky-500 font-bold flex items-center justify-center gap-2 hover:bg-sky-50 bg-transparent shadow-none"
+        className="w-full h-auto p-4 border-2 border-dashed border-primary/20 rounded-2xl text-primary font-bold flex items-center justify-center gap-2 hover:bg-primary/10 bg-transparent shadow-none"
       >
         <Plus size={20} /> Add New Image
       </Button>
       {heroImages.map((image) => (
         <div
           key={image.id}
-          className="p-4 rounded-2xl border border-slate-100 bg-slate-50/50 flex justify-between items-center gap-4"
+          className="p-4 rounded-2xl border border-border bg-card flex justify-between items-center gap-4"
         >
             <div className="relative w-20 h-12 rounded-lg overflow-hidden bg-muted flex-shrink-0">
                 <Image src={image.imageUrl} alt={image.description} fill className="object-cover" />
@@ -109,8 +109,8 @@ export const ImageEditor = () => {
             className="flex-1 cursor-pointer min-w-0"
             onClick={() => handleSelectForEdit(image)}
           >
-            <h4 className="text-sm font-bold text-slate-800 truncate">{image.description}</h4>
-             <p className="text-xs text-slate-400 font-bold truncate">
+            <h4 className="text-sm font-bold text-foreground truncate">{image.description}</h4>
+             <p className="text-xs text-muted-foreground font-bold truncate">
               ID: {image.id}
             </p>
           </div>
@@ -121,7 +121,7 @@ export const ImageEditor = () => {
               window.confirm('Are you sure you want to delete this image?') &&
               deleteHeroImage(image.id)
             }
-            className="text-slate-300 hover:text-rose-500 h-8 w-8"
+            className="text-muted-foreground hover:text-rose-500 h-8 w-8"
           >
             <Trash2 size={18} />
           </Button>
