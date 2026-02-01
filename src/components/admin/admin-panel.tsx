@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Database, X } from 'lucide-react';
+import { Database, X, Image as ImageIcon } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SyllabusEditor } from './syllabus-editor';
 import { TestEditor } from './test-editor';
+import { ImageEditor } from './image-editor';
 
 interface AdminPanelProps {
   onClose: () => void;
@@ -38,7 +39,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
           className="flex flex-col flex-grow overflow-hidden"
         >
           <div className="px-6 pt-6 flex-shrink-0">
-            <TabsList className="grid w-full grid-cols-2 bg-slate-100 rounded-2xl h-auto p-2">
+            <TabsList className="grid w-full grid-cols-3 bg-slate-100 rounded-2xl h-auto p-2">
               <TabsTrigger
                 value="syllabus"
                 className="py-3 text-sm font-bold rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-sky-600"
@@ -51,6 +52,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
               >
                 Tests
               </TabsTrigger>
+              <TabsTrigger
+                value="carousel"
+                className="py-3 text-sm font-bold rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-sky-600"
+              >
+                Carousel
+              </TabsTrigger>
             </TabsList>
           </div>
 
@@ -60,6 +67,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
             </TabsContent>
             <TabsContent value="tests" className="mt-0 p-6">
               <TestEditor />
+            </TabsContent>
+            <TabsContent value="carousel" className="mt-0 p-6">
+              <ImageEditor />
             </TabsContent>
           </div>
         </Tabs>

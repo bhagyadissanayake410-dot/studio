@@ -11,13 +11,14 @@ import React, {
 import { collection, onSnapshot, setDoc, doc, deleteDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase/client';
 import { appId } from '@/lib/firebase/config';
-import { INITIAL_SYLLABUS, INITIAL_TESTS } from '@/lib/initial-data';
-import type { SyllabusUnit, Test } from '@/lib/types';
+import { INITIAL_SYLLABUS, INITIAL_TESTS, INITIAL_HERO_IMAGES } from '@/lib/initial-data';
+import type { SyllabusUnit, Test, ImagePlaceholder } from '@/lib/types';
 import { useAuth } from './use-auth';
 
 interface DataContextType {
   units: SyllabusUnit[];
   tests: Test[];
+  heroImages: ImagePlaceholder[];
   loading: boolean;
   updateUnit: (id: number, data: SyllabusUnit) => Promise<void>;
   deleteUnit: (id: number) => Promise<void>;
@@ -25,6 +26,9 @@ interface DataContextType {
   updateTest: (id: number, data: Test) => Promise<void>;
   deleteTest: (id: number) => Promise<void>;
   addTest: (data: Test) => Promise<void>;
+  updateHeroImage: (id: string, data: ImagePlaceholder) => Promise<void>;
+  deleteHeroImage: (id: string) => Promise<void>;
+  addHeroImage: (data: ImagePlaceholder) => Promise<void>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -33,6 +37,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const { user, loading: authLoading } = useAuth();
   const [units, setUnits] = useState<SyllabusUnit[]>([]);
   const [tests, setTests] = useState<Test[]>([]);
+  const [heroImages, setHeroImages] = useState<ImagePlaceholder[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -43,6 +48,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     if (!user || !db) {
       setUnits(INITIAL_SYLLABUS);
       setTests(INITIAL_TESTS);
+      setHeroImages(INITIAL_HERO_IMAGES);
       setLoading(false);
       return;
     }
@@ -69,13 +75,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
             .sort((a, b) => a.id - b.id);
           setUnits(data);
         }
-        // Only set loading to false for syllabus once to avoid flicker
-        if(loading) setLoading(false);
+        // Set loading to false once all initial data sources are checked
       },
       (err) => {
         console.error('Syllabus fetch error:', err);
         setUnits(INITIAL_SYLLABUS); // fallback to initial data on error
-        setLoading(false);
       }
     );
 
@@ -107,13 +111,40 @@ export function DataProvider({ children }: { children: ReactNode }) {
       }
     );
 
+    const hRef = collection(db, 'artifacts', appId, 'public', 'data', 'heroImages');
+    const hUnsub = onSnapshot(
+        hRef,
+        (snap) => {
+            if (snap.empty) {
+                console.log("Hero images are empty, seeding initial data...");
+                const seedData = async () => {
+                    for (const img of INITIAL_HERO_IMAGES) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'heroImages', img.id), img);
+                    }
+                };
+                seedData();
+            } else {
+                const data = snap.docs.map(d => d.data() as ImagePlaceholder);
+                setHeroImages(data);
+            }
+            setLoading(false); // All data loaded
+        },
+        (err) => {
+            console.error('Hero images fetch error:', err);
+            setHeroImages(INITIAL_HERO_IMAGES);
+            setLoading(false);
+        }
+    );
+
+
     return () => {
       sUnsub();
       tUnsub();
+      hUnsub();
     };
   }, [user, authLoading]);
 
-  const collectionPath = (type: 'syllabus' | 'tests', id: string) => {
+  const collectionPath = (type: 'syllabus' | 'tests' | 'heroImages', id: string) => {
     if (!db) {
       alert('Firebase is not configured. Cannot save changes.');
       throw new Error('Firestore is not initialized');
@@ -141,11 +172,22 @@ export function DataProvider({ children }: { children: ReactNode }) {
     await setDoc(collectionPath('tests', data.id.toString()), data);
   }, []);
 
+  const updateHeroImage = useCallback(async (id: string, data: ImagePlaceholder) => {
+    await setDoc(collectionPath('heroImages', id), data);
+  }, []);
+  const deleteHeroImage = useCallback(async (id: string) => {
+    await deleteDoc(collectionPath('heroImages', id));
+  }, []);
+  const addHeroImage = useCallback(async (data: ImagePlaceholder) => {
+    await setDoc(collectionPath('heroImages', data.id), data);
+  }, []);
+
   return (
     <DataContext.Provider
       value={{
         units,
         tests,
+        heroImages,
         loading,
         updateUnit,
         deleteUnit,
@@ -153,6 +195,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
         updateTest,
         deleteTest,
         addTest,
+        updateHeroImage,
+        deleteHeroImage,
+        addHeroImage,
       }}
     >
       {children}

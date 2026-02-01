@@ -1,4 +1,25 @@
-import type { SyllabusUnit, Test } from './types';
+import type { SyllabusUnit, Test, ImagePlaceholder } from './types';
+
+export const INITIAL_HERO_IMAGES: ImagePlaceholder[] = [
+  {
+    "id": "hero-1",
+    "description": "A group of students collaborating and learning together.",
+    "imageUrl": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGxlYXJuaW5nfGVufDB8fHx8MTc3MDA3MTU4MXww&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "students learning"
+  },
+  {
+    "id": "hero-2",
+    "description": "Students studying together in a bright, modern library.",
+    "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkeSUyMGdyb3VwfGVufDB8fHx8MTc3MDA3MTYxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "study group"
+  },
+  {
+    "id": "hero-3",
+    "description": "A university lecture hall focused on an economics class.",
+    "imageUrl": "https://images.unsplash.com/photo-1571260899104-646db413c3b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlY29ub21pY3MlMjBjbGFzc3Jvb218ZW58MHx8fHwxNzcwMDcxNTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "economics classroom"
+  }
+];
 
 export const INITIAL_SYLLABUS: SyllabusUnit[] = [
   { 
