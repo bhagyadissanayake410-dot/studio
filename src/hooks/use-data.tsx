@@ -36,7 +36,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (authLoading || !user) return;
+    if (authLoading) {
+      return;
+    }
+    if (!user || !db) {
+      setUnits(INITIAL_SYLLABUS);
+      setTests(INITIAL_TESTS);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
 
     const sRef = collection(db, 'artifacts', appId, 'public', 'data', 'syllabus');
@@ -99,7 +107,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
     };
   }, [user, authLoading]);
 
-  const collectionPath = (type: 'syllabus' | 'tests', id: string) => doc(db, 'artifacts', appId, 'public', 'data', type, id);
+  const collectionPath = (type: 'syllabus' | 'tests', id: string) => {
+    if (!db) {
+      alert('Firebase is not configured. Cannot save changes.');
+      throw new Error('Firestore is not initialized');
+    }
+    return doc(db, 'artifacts', appId, 'public', 'data', type, id);
+  };
 
   const updateUnit = useCallback(async (id: number, data: SyllabusUnit) => {
     await setDoc(collectionPath('syllabus', id.toString()), data);
