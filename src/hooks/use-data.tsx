@@ -39,6 +39,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     if (authLoading) {
       return;
     }
+    // If firebase is not configured, use initial data and stop.
     if (!user || !db) {
       setUnits(INITIAL_SYLLABUS);
       setTests(INITIAL_TESTS);
@@ -68,10 +69,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
             .sort((a, b) => a.id - b.id);
           setUnits(data);
         }
-        setLoading(false);
+        // Only set loading to false for syllabus once to avoid flicker
+        if(loading) setLoading(false);
       },
       (err) => {
         console.error('Syllabus fetch error:', err);
+        setUnits(INITIAL_SYLLABUS); // fallback to initial data on error
         setLoading(false);
       }
     );
@@ -98,7 +101,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
           setTests(data);
         }
       },
-      (err) => console.error('Tests fetch error:', err)
+      (err) => {
+        console.error('Tests fetch error:', err)
+        setTests(INITIAL_TESTS); // fallback to initial data on error
+      }
     );
 
     return () => {

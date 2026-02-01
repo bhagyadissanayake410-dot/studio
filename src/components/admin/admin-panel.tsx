@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Database, X } from 'lucide-react';
-import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SyllabusEditor } from './syllabus-editor';
 import { TestEditor } from './test-editor';
@@ -17,7 +17,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
   return (
     <Dialog open={true} onOpenChange={onClose}>
       <DialogContent className="w-full max-w-xl bg-white rounded-[40px] overflow-hidden shadow-2xl flex flex-col max-h-[90vh] p-0 gap-0 border-none">
-        <div className="p-6 bg-[#0f172a] text-white flex justify-between items-center flex-shrink-0">
+        <DialogHeader className="p-6 bg-[#0f172a] text-white flex justify-between items-center flex-shrink-0">
           <div className="flex items-center gap-3">
             <Database className="text-sky-400" />
             <DialogTitle className="font-bold font-headline text-white">
@@ -30,7 +30,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose }) => {
           >
             <X size={20} />
           </button>
-        </div>
+        </DialogHeader>
 
         <Tabs
           defaultValue="syllabus"
