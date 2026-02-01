@@ -68,6 +68,9 @@ export default {
         md: 'calc(var(--radius) - 4px)',
         sm: 'calc(var(--radius) - 8px)',
       },
+      transitionTimingFunction: {
+        'jelly': 'cubic-bezier(0.68, -0.6, 0.32, 1.6)',
+      },
       keyframes: {
         'accordion-down': {
           from: {
