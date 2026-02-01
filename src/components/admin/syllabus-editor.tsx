@@ -5,6 +5,7 @@ import type { SyllabusUnit, Topic } from '@/lib/types';
 import { Plus, Trash2, Save, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export const SyllabusEditor = () => {
   const { units, addUnit, updateUnit, deleteUnit } = useData();
@@ -37,18 +38,18 @@ export const SyllabusEditor = () => {
     resetForm();
     setIsAdding(true);
     setUnitId(newId.toString());
-    setTopics([{ id: `${newId}.1`, title: '', pdf: '', video: '', shortNote: '', revisionNote: '' }]);
+    setTopics([{ id: `${newId}.1`, title: '', pdf: '', video: '', shortNote: '', revisionNote: '', shortNoteStatus: 'Free', revisionNoteStatus: 'Free' }]);
   };
   
-  const handleTopicChange = (index: number, field: keyof Topic, value: string) => {
+  const handleTopicChange = (index: number, field: keyof Topic, value: any) => {
     const newTopics = [...topics];
-    newTopics[index][field] = value;
+    (newTopics[index] as any)[field] = value;
     setTopics(newTopics);
   };
 
   const addTopicRow = () => {
     const newTopicId = `${unitId}.${topics.length + 1}`;
-    setTopics([...topics, { id: newTopicId, title: '', pdf: '', video: '', shortNote: '', revisionNote: '' }]);
+    setTopics([...topics, { id: newTopicId, title: '', pdf: '', video: '', shortNote: '', revisionNote: '', shortNoteStatus: 'Free', revisionNoteStatus: 'Free' }]);
   };
 
   const removeTopicRow = (index: number) => {
@@ -62,7 +63,15 @@ export const SyllabusEditor = () => {
         return;
     }
     setLoading(true);
-    const data: SyllabusUnit = { id: parseInt(unitId), title: unitTitle, topics };
+
+    const topicsWithParsedPrices = topics.map(topic => ({
+      ...topic,
+      shortNotePrice: topic.shortNoteStatus === 'Paid' && topic.shortNotePrice ? parseInt(String(topic.shortNotePrice), 10) : undefined,
+      revisionNotePrice: topic.revisionNoteStatus === 'Paid' && topic.revisionNotePrice ? parseInt(String(topic.revisionNotePrice), 10) : undefined
+    }));
+
+    const data: SyllabusUnit = { id: parseInt(unitId), title: unitTitle, topics: topicsWithParsedPrices };
+    
     try {
         if (isAdding) {
             await addUnit(data);
@@ -103,8 +112,39 @@ export const SyllabusEditor = () => {
                        </div>
                        <div className="grid grid-cols-1 gap-2">
                         <Input placeholder="Theory PDF URL" value={topic.pdf} onChange={e => handleTopicChange(idx, 'pdf', e.target.value)} className="w-full p-2 bg-white rounded-lg text-xs border h-auto" />
-                        <Input placeholder="Short Note URL" value={topic.shortNote} onChange={e => handleTopicChange(idx, 'shortNote', e.target.value)} className="w-full p-2 bg-white rounded-lg text-xs border h-auto" />
-                        <Input placeholder="Revision Note URL" value={topic.revisionNote} onChange={e => handleTopicChange(idx, 'revisionNote', e.target.value)} className="w-full p-2 bg-white rounded-lg text-xs border h-auto" />
+
+                        <div className="p-2 bg-white rounded-lg border">
+                            <Input placeholder="Short Note URL" value={topic.shortNote} onChange={e => handleTopicChange(idx, 'shortNote', e.target.value)} className="w-full p-2 rounded-lg text-xs border-none h-auto mb-2" />
+                            <div className="grid grid-cols-2 gap-2">
+                                <Select value={topic.shortNoteStatus || 'Free'} onValueChange={(v: 'Free' | 'Paid') => handleTopicChange(idx, 'shortNoteStatus', v)}>
+                                    <SelectTrigger className="h-auto text-xs rounded-md py-1 px-2"><SelectValue/></SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="Free">Free</SelectItem>
+                                        <SelectItem value="Paid">Paid</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                {topic.shortNoteStatus === 'Paid' && (
+                                    <Input type="number" placeholder="Price" value={topic.shortNotePrice || ''} onChange={e => handleTopicChange(idx, 'shortNotePrice', e.target.value)} className="h-auto text-xs rounded-md py-1 px-2" />
+                                )}
+                            </div>
+                        </div>
+
+                        <div className="p-2 bg-white rounded-lg border">
+                            <Input placeholder="Revision Note URL" value={topic.revisionNote} onChange={e => handleTopicChange(idx, 'revisionNote', e.target.value)} className="w-full p-2 rounded-lg text-xs border-none h-auto mb-2" />
+                            <div className="grid grid-cols-2 gap-2">
+                                <Select value={topic.revisionNoteStatus || 'Free'} onValueChange={(v: 'Free' | 'Paid') => handleTopicChange(idx, 'revisionNoteStatus', v)}>
+                                    <SelectTrigger className="h-auto text-xs rounded-md py-1 px-2"><SelectValue/></SelectTrigger>
+                                    <SelectContent>
+                                        <SelectItem value="Free">Free</SelectItem>
+                                        <SelectItem value="Paid">Paid</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                {topic.revisionNoteStatus === 'Paid' && (
+                                    <Input type="number" placeholder="Price" value={topic.revisionNotePrice || ''} onChange={e => handleTopicChange(idx, 'revisionNotePrice', e.target.value)} className="h-auto text-xs rounded-md py-1 px-2" />
+                                )}
+                            </div>
+                        </div>
+                        
                         <Input placeholder="Video URL" value={topic.video} onChange={e => handleTopicChange(idx, 'video', e.target.value)} className="w-full p-2 bg-white rounded-lg text-xs border h-auto" />
                        </div>
                         <Button variant="ghost" size="icon" onClick={() => removeTopicRow(idx)} className="absolute top-2 right-2 h-7 w-7 text-slate-400 hover:bg-rose-50 hover:text-rose-500">

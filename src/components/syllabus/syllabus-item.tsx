@@ -13,7 +13,9 @@ import {
   Zap,
   RefreshCw,
   ChevronRight,
+  ShoppingCart,
 } from 'lucide-react';
+import { Button } from '../ui/button';
 
 interface SyllabusItemProps {
   unit: SyllabusUnit;
@@ -21,42 +23,15 @@ interface SyllabusItemProps {
     topic: Topic,
     mode: 'video' | 'theory' | 'short' | 'revision'
   ) => void;
+  purchasedNotes: string[];
+  onNotePurchase: (note: { topic: Topic; type: 'short' | 'revision' }) => void;
 }
-
-const resourceButtons = [
-    {
-        key: 'video',
-        label: 'පාඩම නැරඹීමට (Video)',
-        icon: Video,
-        style: 'col-span-2 bg-slate-50 border hover:bg-rose-50',
-        iconStyle: 'bg-rose-100 text-rose-500',
-    },
-    {
-        key: 'pdf',
-        label: 'Theory Note',
-        icon: FileText,
-        style: 'bg-emerald-50/50 border hover:bg-emerald-50 flex-col gap-2 items-start',
-        iconStyle: 'bg-emerald-100 text-emerald-600',
-    },
-    {
-        key: 'shortNote',
-        label: 'Short Note',
-        icon: Zap,
-        style: 'bg-sky-50/50 border hover:bg-sky-50 flex-col gap-2 items-start',
-        iconStyle: 'bg-sky-100 text-sky-600',
-    },
-    {
-        key: 'revisionNote',
-        label: 'Revision Note',
-        icon: RefreshCw,
-        style: 'bg-purple-50/50 border hover:bg-purple-50 flex-col gap-2 items-start',
-        iconStyle: 'bg-purple-100 text-purple-600',
-    }
-]
 
 export const SyllabusItem: React.FC<SyllabusItemProps> = ({
   unit,
   onContentSelect,
+  purchasedNotes,
+  onNotePurchase,
 }) => {
   return (
     <AccordionItem
@@ -82,28 +57,121 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                {resourceButtons.map(btn => {
-                    const resourceLink = topic[btn.key as keyof Topic];
-                    if (!resourceLink) return null;
+                {topic.video && (
+                  <button
+                    onClick={() => onContentSelect(topic, 'video')}
+                    className="p-4 rounded-2xl flex items-center justify-between transition-colors text-left col-span-2 bg-slate-50 border hover:bg-rose-50"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-lg bg-rose-100 text-rose-500">
+                        <Video size={16} />
+                      </div>
+                      <span className="font-bold text-xs">
+                        පාඩම නැරඹීමට (Video)
+                      </span>
+                    </div>
+                    <ChevronRight size={14} className="text-slate-300" />
+                  </button>
+                )}
 
+                {topic.pdf && (
+                  <button
+                    onClick={() => onContentSelect(topic, 'theory')}
+                    className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-colors text-left bg-emerald-50/50 border hover:bg-emerald-50"
+                  >
+                    <div className="p-2 rounded-lg bg-emerald-100 text-emerald-600">
+                      <FileText size={16} />
+                    </div>
+                    <span className="font-bold text-[10px] uppercase">
+                      Theory Note
+                    </span>
+                  </button>
+                )}
+
+                {topic.shortNote && (() => {
+                  const isPaid = topic.shortNoteStatus === 'Paid';
+                  const isPurchased = purchasedNotes.includes(`${topic.id}-short`);
+                  const canAccess = !isPaid || isPurchased;
+
+                  if (canAccess) {
                     return (
-                        <button
-                            key={btn.key}
-                            onClick={() => onContentSelect(topic, btn.key as any)}
-                            className={`p-4 rounded-2xl flex items-center justify-between transition-colors text-left ${btn.style}`}
-                        >
-                            <div className="flex items-center gap-3">
-                                <div className={`p-2 rounded-lg ${btn.iconStyle}`}>
-                                    <btn.icon size={16}/>
-                                </div>
-                                <span className={`font-bold ${btn.key === 'video' ? 'text-xs' : 'text-[10px] uppercase'}`}>
-                                    {btn.label}
-                                </span>
-                            </div>
-                            {btn.key === 'video' && <ChevronRight size={14} className="text-slate-300" />}
-                        </button>
-                    );
-                })}
+                      <button
+                        onClick={() => onContentSelect(topic, 'short')}
+                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-colors text-left bg-sky-50/50 border hover:bg-sky-50 w-full"
+                      >
+                        <div className="flex items-center justify-between w-full">
+                           <div className="p-2 rounded-lg bg-sky-100 text-sky-600">
+                              <Zap size={16} />
+                           </div>
+                           {isPurchased && <span className="text-[10px] font-bold px-2 py-1 rounded-md bg-sky-100 text-sky-700">PURCHASED</span>}
+                        </div>
+                        <span className="font-bold text-[10px] uppercase">
+                          Short Note
+                        </span>
+                      </button>
+                    )
+                  } else {
+                    return (
+                      <Button
+                        onClick={() => onNotePurchase({ topic, type: 'short' })}
+                        className="bg-sky-600 hover:bg-sky-700 rounded-2xl h-auto font-bold px-4 py-3 text-xs w-full justify-between flex flex-col items-start text-left gap-2"
+                      >
+                        <div>
+                          <div className="p-2 rounded-lg bg-white/20 text-white inline-block mb-1">
+                            <Zap size={16} />
+                          </div>
+                          <div className="font-bold text-[10px] uppercase">Short Note</div>
+                        </div>
+                        <div className="flex items-center gap-2 text-white/80">
+                          <ShoppingCart size={14} /> Buy for LKR {topic.shortNotePrice}
+                        </div>
+                      </Button>
+                    )
+                  }
+                })()}
+                
+                {topic.revisionNote && (() => {
+                  const isPaid = topic.revisionNoteStatus === 'Paid';
+                  const isPurchased = purchasedNotes.includes(`${topic.id}-revision`);
+                  const canAccess = !isPaid || isPurchased;
+                  
+                  if (canAccess) {
+                    return (
+                      <button
+                        onClick={() => onContentSelect(topic, 'revision')}
+                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-colors text-left bg-purple-50/50 border hover:bg-purple-50 w-full"
+                      >
+                        <div className="flex items-center justify-between w-full">
+                           <div className="p-2 rounded-lg bg-purple-100 text-purple-600">
+                              <RefreshCw size={16} />
+                           </div>
+                           {isPurchased && <span className="text-[10px] font-bold px-2 py-1 rounded-md bg-purple-100 text-purple-700">PURCHASED</span>}
+                        </div>
+                        <span className="font-bold text-[10px] uppercase">
+                          Revision Note
+                        </span>
+                      </button>
+                    )
+                  } else {
+                    return (
+                       <Button
+                        onClick={() => onNotePurchase({ topic, type: 'revision' })}
+                        className="bg-purple-600 hover:bg-purple-700 rounded-2xl h-auto font-bold px-4 py-3 text-xs w-full justify-between flex flex-col items-start text-left gap-2"
+                      >
+                        <div>
+                          <div className="p-2 rounded-lg bg-white/20 text-white inline-block mb-1">
+                            <RefreshCw size={16} />
+                          </div>
+                          <div className="font-bold text-[10px] uppercase">Revision Note</div>
+                        </div>
+                        <div className="flex items-center gap-2 text-white/80">
+                          <ShoppingCart size={14} /> Buy for LKR {topic.revisionNotePrice}
+                        </div>
+                      </Button>
+                    )
+                  }
+                })()}
+
               </div>
             </div>
           ))}

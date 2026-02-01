@@ -5,8 +5,8 @@ export const INITIAL_SYLLABUS: SyllabusUnit[] = [
     id: 1, 
     title: "ආර්ථික විද්‍යාව හැඳින්වීම", 
     topics: [
-      { id: "1.1", title: "මූලික ආර්ථික ප්‍රශ්න", pdf: "https://example.com/theory1.pdf", video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", shortNote: "https://example.com/short1.pdf", revisionNote: "https://example.com/rev1.pdf" }, 
-      { id: "1.2", title: "ආර්ථික පද්ධති වර්ගීකරණය", pdf: "https://example.com/theory2.pdf", video: "", shortNote: "https://example.com/short2.pdf", revisionNote: "https://example.com/rev2.pdf" }
+      { id: "1.1", title: "මූලික ආර්ථික ප්‍රශ්න", pdf: "https://example.com/theory1.pdf", video: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", shortNote: "https://example.com/short1.pdf", revisionNote: "https://example.com/rev1.pdf", shortNoteStatus: 'Paid', shortNotePrice: 50, revisionNoteStatus: 'Free' }, 
+      { id: "1.2", title: "ආර්ථික පද්ධති වර්ගීකරණය", pdf: "https://example.com/theory2.pdf", video: "", shortNote: "https://example.com/short2.pdf", revisionNote: "https://example.com/rev2.pdf", shortNoteStatus: 'Free', revisionNoteStatus: 'Paid', revisionNotePrice: 75 }
     ] 
   },
   { 

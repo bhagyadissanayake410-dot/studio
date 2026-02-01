@@ -31,7 +31,9 @@ export function PageClient() {
   const [showAdminLogin, setShowAdminLogin] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
   const [purchasedTests, setPurchasedTests] = useState<number[]>([]);
-  const [testToPurchase, setTestToPurchase] = useState<Test | null>(null);
+  const [purchasedNotes, setPurchasedNotes] = useState<string[]>([]);
+
+  const [itemToPurchase, setItemToPurchase] = useState<{ id: string | number; title: string; price: number; type: 'test' | 'note' } | null>(null);
 
   const filteredItems = (
     activeSection === 'syllabus' ? units : tests
@@ -46,17 +48,48 @@ export function PageClient() {
     setActiveContent({ ...topic, mode });
   };
 
-  const handlePurchase = (test: Test) => {
-    setTestToPurchase(test);
+  const handleTestPurchase = (test: Test) => {
+    if(test.price && test.status === 'Paid') {
+      setItemToPurchase({ id: test.id, title: test.title, price: test.price, type: 'test' });
+    }
   };
 
-  const handlePaymentSuccess = (testId: number) => {
-    setPurchasedTests(prev => [...prev, testId]);
-    setTestToPurchase(null);
-    const test = tests.find(t => t.id === testId);
-    if (test?.link) {
-        window.open(test.link, '_blank');
+  const handleNotePurchase = (note: { topic: Topic; type: 'short' | 'revision' }) => {
+    const price = note.type === 'short' ? note.topic.shortNotePrice : note.topic.revisionNotePrice;
+    if (price) {
+        setItemToPurchase({
+            id: `${note.topic.id}-${note.type}`,
+            title: `${note.topic.title} - ${note.type === 'short' ? 'Short Note' : 'Revision Note'}`,
+            price: price,
+            type: 'note'
+        });
     }
+  };
+
+  const handlePaymentSuccess = (itemId: string | number) => {
+    if (itemToPurchase?.type === 'test') {
+        setPurchasedTests(prev => [...prev, itemId as number]);
+        const test = tests.find(t => t.id === itemId);
+        if (test?.link) {
+            window.open(test.link, '_blank');
+        }
+    } else if (itemToPurchase?.type === 'note') {
+        setPurchasedNotes(prev => [...prev, itemId as string]);
+        const [topicId, noteType] = (itemId as string).split('-');
+        const unit = units.find(u => u.topics.some(t => t.id === topicId));
+        const topic = unit?.topics.find(t => t.id === topicId);
+        if (topic) {
+            const url = noteType === 'short' ? topic.shortNote : topic.revisionNote;
+            if (url) {
+                if (noteType === 'short') {
+                    setActiveContent({ ...topic, mode: 'short' });
+                } else {
+                    setActiveContent({ ...topic, mode: 'revision' });
+                }
+            }
+        }
+    }
+    setItemToPurchase(null);
   };
 
   return (
@@ -87,12 +120,14 @@ export function PageClient() {
           <SyllabusList
             units={filteredItems as SyllabusUnit[]}
             onContentSelect={handleContentSelect}
+            purchasedNotes={purchasedNotes}
+            onNotePurchase={handleNotePurchase}
           />
         ) : (
           <TestList
             tests={filteredItems as Test[]}
             purchasedTestIds={purchasedTests}
-            onPurchase={handlePurchase}
+            onPurchase={handleTestPurchase}
           />
         )}
       </main>
@@ -119,10 +154,10 @@ export function PageClient() {
         />
       )}
 
-      {testToPurchase && (
+      {itemToPurchase && (
         <PaymentModal 
-            test={testToPurchase}
-            onClose={() => setTestToPurchase(null)}
+            item={{id: itemToPurchase.id, title: itemToPurchase.title, price: itemToPurchase.price}}
+            onClose={() => setItemToPurchase(null)}
             onPaymentSuccess={handlePaymentSuccess}
         />
       )}

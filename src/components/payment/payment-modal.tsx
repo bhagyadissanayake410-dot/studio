@@ -12,16 +12,15 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { CreditCard, Loader2 } from 'lucide-react';
-import type { Test } from '@/lib/types';
 
 interface PaymentModalProps {
-  test: Test;
-  onPaymentSuccess: (testId: number) => void;
+  item: { id: string | number; title: string; price: number };
+  onPaymentSuccess: (itemId: string | number) => void;
   onClose: () => void;
 }
 
 export const PaymentModal: React.FC<PaymentModalProps> = ({
-  test,
+  item,
   onPaymentSuccess,
   onClose,
 }) => {
@@ -32,7 +31,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
     // Simulate payment processing
     await new Promise((resolve) => setTimeout(resolve, 2000));
     setLoading(false);
-    onPaymentSuccess(test.id);
+    onPaymentSuccess(item.id);
   };
 
   return (
@@ -46,7 +45,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             Secure Payment
           </DialogTitle>
           <DialogDescription className="text-slate-400 text-sm font-bold mt-1">
-            Complete your purchase for "{test.title}"
+            Complete your purchase for "{item.title}"
           </DialogDescription>
         </DialogHeader>
 
@@ -54,7 +53,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
           <div className="flex justify-between items-center bg-slate-50 p-4 rounded-2xl">
             <span className="font-bold text-slate-600">Total Amount</span>
             <span className="text-2xl font-black text-[#0f172a]">
-              LKR {test.price}.00
+              LKR {item.price}.00
             </span>
           </div>
           <Input
@@ -82,7 +81,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             {loading ? (
               <Loader2 className="animate-spin" />
             ) : (
-              `Pay LKR ${test.price}`
+              `Pay LKR ${item.price}`
             )}
           </Button>
           <Button

@@ -11,11 +11,15 @@ interface SyllabusListProps {
     topic: Topic,
     mode: 'video' | 'theory' | 'short' | 'revision'
   ) => void;
+  purchasedNotes: string[];
+  onNotePurchase: (note: { topic: Topic; type: 'short' | 'revision' }) => void;
 }
 
 export const SyllabusList: React.FC<SyllabusListProps> = ({
   units,
   onContentSelect,
+  purchasedNotes,
+  onNotePurchase,
 }) => {
   return (
     <Accordion type="single" collapsible className="w-full space-y-4">
@@ -24,6 +28,8 @@ export const SyllabusList: React.FC<SyllabusListProps> = ({
           key={unit.id}
           unit={unit}
           onContentSelect={onContentSelect}
+          purchasedNotes={purchasedNotes}
+          onNotePurchase={onNotePurchase}
         />
       ))}
     </Accordion>

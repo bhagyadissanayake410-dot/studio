@@ -5,6 +5,10 @@ export interface Topic {
   video: string;
   shortNote: string;
   revisionNote: string;
+  shortNoteStatus?: 'Free' | 'Paid';
+  shortNotePrice?: number;
+  revisionNoteStatus?: 'Free' | 'Paid';
+  revisionNotePrice?: number;
 }
 
 export interface SyllabusUnit {
