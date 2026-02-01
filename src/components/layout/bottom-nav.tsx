@@ -5,8 +5,8 @@ import { Home, PlayCircle, Trophy, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface BottomNavProps {
-  activeSection: 'syllabus' | 'tests';
-  onSectionChange: (section: 'syllabus' | 'tests') => void;
+  activeSection: 'syllabus' | 'videos' | 'tests';
+  onSectionChange: (section: 'syllabus' | 'videos' | 'tests') => void;
   onAdminClick: () => void;
 }
 
@@ -17,7 +17,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
 }) => {
   const navItems = [
     { id: 'syllabus', icon: Home, action: () => onSectionChange('syllabus') },
-    { id: 'notes', icon: PlayCircle, disabled: true },
+    { id: 'videos', icon: PlayCircle, action: () => onSectionChange('videos') },
     { id: 'tests', icon: Trophy, action: () => onSectionChange('tests') },
     { id: 'profile', icon: User, action: onAdminClick },
   ];
@@ -28,7 +28,6 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           <button
             key={item.id}
             onClick={item.action}
-            disabled={item.disabled}
             className="p-4"
           >
             <item.icon
@@ -37,8 +36,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
                 'transition-colors',
                 activeSection === item.id
                   ? 'text-sky-400'
-                  : 'text-slate-500',
-                item.disabled && 'cursor-not-allowed'
+                  : 'text-slate-500'
               )}
             />
           </button>

@@ -5,8 +5,8 @@ import { BookOpen, PlayCircle, Trophy } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface CategorySwitcherProps {
-  activeSection: 'syllabus' | 'tests';
-  onSectionChange: (section: 'syllabus' | 'tests') => void;
+  activeSection: 'syllabus' | 'videos' | 'tests';
+  onSectionChange: (section: 'syllabus' | 'videos' | 'tests') => void;
 }
 
 export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
@@ -20,7 +20,7 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
       icon: BookOpen,
       color: 'bg-[#0f172a]',
     },
-    { id: 'notes', label: 'සටහන්', icon: PlayCircle, color: 'bg-sky-500', disabled: true },
+    { id: 'videos', label: 'වීඩියෝ', icon: PlayCircle, color: 'bg-rose-500' },
     { id: 'tests', label: 'පරීක්ෂණ', icon: Trophy, color: 'bg-blue-600' },
   ];
 
@@ -29,14 +29,12 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
       {categories.map((cat) => (
         <button
           key={cat.id}
-          onClick={() => !cat.disabled && onSectionChange(cat.id as 'syllabus' | 'tests')}
-          disabled={cat.disabled}
+          onClick={() => onSectionChange(cat.id as 'syllabus' | 'videos' | 'tests')}
           className={cn(
             'p-5 rounded-[32px] shadow-xl flex flex-col items-center gap-2 transition-all duration-300',
             activeSection === cat.id
               ? 'bg-white'
-              : 'bg-slate-50 opacity-60',
-            cat.disabled && 'opacity-40 cursor-not-allowed'
+              : 'bg-slate-50 opacity-60'
           )}
         >
           <div

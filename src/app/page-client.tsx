@@ -8,6 +8,7 @@ import { Watermark } from '@/components/layout/watermark';
 import { CategorySwitcher } from '@/components/category-switcher';
 import { SyllabusList } from '@/components/syllabus/syllabus-list';
 import { TestList } from '@/components/tests/test-list';
+import { VideoList } from '@/components/videos/video-list';
 import { BottomNav } from '@/components/layout/bottom-nav';
 import { AdminLoginModal } from '@/components/admin/admin-login-modal';
 import { AdminPanel } from '@/components/admin/admin-panel';
@@ -21,7 +22,7 @@ type ActiveContent = Topic & {
 
 export function PageClient() {
   const { units, tests, loading: dataLoading, ...dataActions } = useData();
-  const [activeSection, setActiveSection] = useState<'syllabus' | 'tests'>(
+  const [activeSection, setActiveSection] = useState<'syllabus' | 'videos' | 'tests'>(
     'syllabus'
   );
   const [searchTerm, setSearchTerm] = useState('');
@@ -35,9 +36,8 @@ export function PageClient() {
 
   const [itemToPurchase, setItemToPurchase] = useState<{ id: string | number; title: string; price: number; type: 'test' | 'note' } | null>(null);
 
-  const filteredItems = (
-    activeSection === 'syllabus' ? units : tests
-  ).filter((i) => i.title?.toLowerCase().includes(searchTerm.toLowerCase()));
+  const filteredUnits = units.filter((i) => i.title?.toLowerCase().includes(searchTerm.toLowerCase()));
+  const filteredTests = tests.filter((i) => i.title?.toLowerCase().includes(searchTerm.toLowerCase()));
 
   const handleAdminLoginSuccess = () => {
     setShowAdminLogin(false);
@@ -101,14 +101,20 @@ export function PageClient() {
           </div>
         ) : activeSection === 'syllabus' ? (
           <SyllabusList
-            units={filteredItems as SyllabusUnit[]}
+            units={filteredUnits}
             onContentSelect={handleContentSelect}
             purchasedNotes={purchasedNotes}
             onNotePurchase={handleNotePurchase}
           />
+        ) : activeSection === 'videos' ? (
+          <VideoList 
+            units={units}
+            searchTerm={searchTerm}
+            onContentSelect={handleContentSelect} 
+          />
         ) : (
           <TestList
-            tests={filteredItems as Test[]}
+            tests={filteredTests}
             purchasedTestIds={purchasedTests}
             onPurchase={handleTestPurchase}
           />
