@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         <p className="font-bold">Effective date: July 26, 2024</p>
         
         <p>
-          BB & S ("us", "we", or "our") operates the EconMaster SK mobile application (the "Service").
+          S K Education ("us", "we", or "our") operates the EconMaster SK mobile application (the "Service").
         </p>
 
         <p>

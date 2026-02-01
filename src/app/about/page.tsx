@@ -52,7 +52,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                     <h3 className="font-bold text-slate-800">Copyright</h3>
-                    <p className="text-xs text-slate-500">&copy; {currentYear} BB & S. All rights reserved.</p>
+                    <p className="text-xs text-slate-500">&copy; {currentYear} S K Education. All rights reserved.</p>
                 </div>
             </div>
              <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm">
@@ -61,7 +61,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                     <h3 className="font-bold text-slate-800">Developer</h3>
-                    <p className="text-xs text-slate-500">Developed by BB & S.</p>
+                    <p className="text-xs text-slate-500">Developed by S K Education.</p>
                 </div>
             </div>
         </div>
