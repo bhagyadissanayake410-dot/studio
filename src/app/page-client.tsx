@@ -13,6 +13,7 @@ import { AdminLoginModal } from '@/components/admin/admin-login-modal';
 import { AdminPanel } from '@/components/admin/admin-panel';
 import { ContentViewer } from '@/components/content-viewer';
 import { Skeleton } from '@/components/ui/skeleton';
+import { PaymentModal } from '@/components/payment/payment-modal';
 
 type ActiveContent = Topic & {
   mode: 'video' | 'theory' | 'short' | 'revision';
@@ -29,6 +30,8 @@ export function PageClient() {
   );
   const [showAdminLogin, setShowAdminLogin] = useState(false);
   const [showAdmin, setShowAdmin] = useState(false);
+  const [purchasedTests, setPurchasedTests] = useState<number[]>([]);
+  const [testToPurchase, setTestToPurchase] = useState<Test | null>(null);
 
   const filteredItems = (
     activeSection === 'syllabus' ? units : tests
@@ -41,6 +44,19 @@ export function PageClient() {
   
   const handleContentSelect = (topic: Topic, mode: ActiveContent['mode']) => {
     setActiveContent({ ...topic, mode });
+  };
+
+  const handlePurchase = (test: Test) => {
+    setTestToPurchase(test);
+  };
+
+  const handlePaymentSuccess = (testId: number) => {
+    setPurchasedTests(prev => [...prev, testId]);
+    setTestToPurchase(null);
+    const test = tests.find(t => t.id === testId);
+    if (test?.link) {
+        window.open(test.link, '_blank');
+    }
   };
 
   return (
@@ -73,7 +89,11 @@ export function PageClient() {
             onContentSelect={handleContentSelect}
           />
         ) : (
-          <TestList tests={filteredItems as Test[]} />
+          <TestList
+            tests={filteredItems as Test[]}
+            purchasedTestIds={purchasedTests}
+            onPurchase={handlePurchase}
+          />
         )}
       </main>
 
@@ -96,6 +116,14 @@ export function PageClient() {
         <ContentViewer
           content={activeContent}
           onClose={() => setActiveContent(null)}
+        />
+      )}
+
+      {testToPurchase && (
+        <PaymentModal 
+            test={testToPurchase}
+            onClose={() => setTestToPurchase(null)}
+            onPaymentSuccess={handlePaymentSuccess}
         />
       )}
     </div>

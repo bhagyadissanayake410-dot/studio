@@ -91,5 +91,8 @@ export const INITIAL_SYLLABUS: SyllabusUnit[] = [
 ];
 
 export const INITIAL_TESTS: Test[] = [
-  { id: 1, title: "Unit 01 - MCQ Test", sub: "ප්‍රශ්න 20", link: "https://forms.gle/samplelink", status: "Free" }
+  { id: 1, title: "Unit 01 - MCQ Test", sub: "ප්‍රශ්න 20", link: "https://forms.gle/samplelink", status: "Free" },
+  { id: 2, title: "Mid-term Model Paper 01", sub: "ප්‍රශ්න 50", link: "https://forms.gle/samplelink2", status: "Paid", price: 200 },
+  { id: 3, title: "Unit 02 - MCQ Test", sub: "ප්‍රශ්න 25", link: "https://forms.gle/samplelink3", status: "Free" },
+  { id: 4, title: "End-of-term Model Paper", sub: "MCQ + Structured", link: "https://forms.gle/samplelink4", status: "Paid", price: 350 }
 ];

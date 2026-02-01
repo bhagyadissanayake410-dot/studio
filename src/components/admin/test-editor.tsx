@@ -5,6 +5,7 @@ import type { Test } from '@/lib/types';
 import { Plus, Trash2, Save } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export const TestEditor = () => {
   const { tests, addTest, updateTest, deleteTest } = useData();
@@ -16,6 +17,8 @@ export const TestEditor = () => {
   const [testSub, setTestSub] = useState('');
   const [testId, setTestId] = useState('');
   const [testLink, setTestLink] = useState('');
+  const [testStatus, setTestStatus] = useState<Test['status']>('Free');
+  const [testPrice, setTestPrice] = useState('');
 
   const resetForm = () => {
     setSelectedItem(null);
@@ -24,6 +27,8 @@ export const TestEditor = () => {
     setTestSub('');
     setTestId('');
     setTestLink('');
+    setTestStatus('Free');
+    setTestPrice('');
   };
 
   const handleSelectForEdit = (test: Test) => {
@@ -33,6 +38,8 @@ export const TestEditor = () => {
     setTestTitle(test.title);
     setTestSub(test.sub);
     setTestLink(test.link);
+    setTestStatus(test.status || 'Free');
+    setTestPrice(test.price?.toString() || '');
   };
 
   const handleSelectForAdd = () => {
@@ -48,7 +55,14 @@ export const TestEditor = () => {
         return;
     }
     setLoading(true);
-    const data: Test = { id: parseInt(testId), title: testTitle, sub: testSub, link: testLink };
+    const data: Test = { 
+        id: parseInt(testId), 
+        title: testTitle, 
+        sub: testSub, 
+        link: testLink,
+        status: testStatus,
+        price: testStatus === 'Paid' && testPrice ? parseInt(testPrice) : undefined
+    };
     try {
         if (isAdding) {
             await addTest(data);
@@ -79,6 +93,19 @@ export const TestEditor = () => {
             <Input value={testSub} onChange={e => setTestSub(e.target.value)} className="w-full p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="Subtitle (e.g. ප්‍රශ්න 20)" />
             <Input value={testLink} onChange={e => setTestLink(e.target.value)} className="w-full p-4 bg-slate-100 rounded-2xl text-sm h-auto" placeholder="Test URL" />
             
+            <div className="grid grid-cols-2 gap-3">
+              <Select value={testStatus} onValueChange={(v: Test['status']) => setTestStatus(v)}>
+                  <SelectTrigger className="w-full p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto border-transparent focus-visible:ring-sky-500"><SelectValue placeholder="Status" /></SelectTrigger>
+                  <SelectContent>
+                      <SelectItem value="Free">Free</SelectItem>
+                      <SelectItem value="Paid">Paid</SelectItem>
+                  </SelectContent>
+              </Select>
+              {testStatus === 'Paid' && (
+                  <Input type="number" value={testPrice} onChange={e => setTestPrice(e.target.value)} className="p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="Price (LKR)" />
+              )}
+            </div>
+
             <Button onClick={handleSave} disabled={loading} className="w-full h-auto py-5 bg-[#0f172a] text-white rounded-[25px] font-black shadow-xl text-base">
                 <Save size={18} className="inline mr-2" /> {loading ? "Saving..." : "Save Test Data"}
             </Button>

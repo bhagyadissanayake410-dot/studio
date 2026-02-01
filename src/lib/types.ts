@@ -18,5 +18,6 @@ export interface Test {
   title: string;
   sub: string;
   link: string;
-  status?: string;
+  status?: 'Free' | 'Paid';
+  price?: number;
 }
