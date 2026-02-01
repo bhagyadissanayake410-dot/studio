@@ -61,7 +61,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                     <h3 className="font-bold text-slate-800">Developer</h3>
-                    <p className="text-xs text-slate-500">Developed by S K Education.</p>
+                    <p className="text-xs text-slate-500">Sanjeewa Kanduboda Arachchi | B B & S THECH</p>
                 </div>
             </div>
         </div>
