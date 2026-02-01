@@ -36,7 +36,7 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
   return (
     <AccordionItem
       value={`unit-${unit.id}`}
-      className="bg-white/80 backdrop-blur-sm rounded-[30px] shadow-sm border border-slate-100 overflow-hidden"
+      className="bg-card/80 backdrop-blur-sm rounded-[30px] shadow-sm border-none overflow-hidden"
     >
       <AccordionTrigger className="p-6 text-left hover:no-underline">
         <div className="flex items-center gap-5">

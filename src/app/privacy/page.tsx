@@ -6,7 +6,7 @@ import { ChevronLeft } from 'lucide-react';
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen">
-       <header className="bg-white p-4 shadow-sm sticky top-0 z-10 flex items-center">
+       <header className="bg-card p-4 shadow-sm sticky top-0 z-10 flex items-center">
          <Button asChild variant="ghost" size="icon">
             <Link href="/about">
               <ChevronLeft />

@@ -75,7 +75,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
 
   return (
     <Dialog open={true} onOpenChange={onClose}>
-      <DialogContent className="w-full max-w-sm bg-white rounded-[35px] overflow-hidden shadow-2xl p-8 border-none">
+      <DialogContent className="w-full max-w-sm bg-card rounded-[35px] overflow-hidden shadow-2xl p-8 border-none">
         <DialogHeader className="flex flex-col items-center text-center mb-8">
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
             <CreditCard className="text-green-600" size={28} />

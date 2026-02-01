@@ -68,7 +68,7 @@ export const ContentViewer: React.FC<ContentViewerProps> = ({
     <Sheet open={true} onOpenChange={onClose}>
       <SheetContent
         side="bottom"
-        className="h-[80vh] bg-white rounded-t-[40px] p-8 flex flex-col shadow-[0_-20px_50px_rgba(0,0,0,0.1)] border-none"
+        className="h-[80vh] bg-card rounded-t-[40px] p-8 flex flex-col shadow-[0_-20px_50px_rgba(0,0,0,0.1)] border-none"
       >
         <div className="flex justify-between items-center mb-6 border-b pb-6 flex-shrink-0">
           <div>

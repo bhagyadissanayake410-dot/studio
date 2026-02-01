@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 export default function PaymentCancelPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen text-center p-4">
-      <div className="bg-white p-10 rounded-3xl shadow-lg max-w-md w-full">
+      <div className="bg-card p-10 rounded-3xl shadow-lg max-w-md w-full">
         <XCircle className="text-red-500 w-24 h-24 mx-auto mb-6" />
         <h1 className="text-3xl font-black text-gray-800 font-headline mb-2">Payment Cancelled</h1>
         <p className="text-gray-500 mb-8">

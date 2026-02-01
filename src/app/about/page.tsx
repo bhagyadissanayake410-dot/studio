@@ -11,7 +11,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen pb-12">
-       <header className="bg-white p-4 shadow-sm sticky top-0 z-10 flex items-center">
+       <header className="bg-card p-4 shadow-sm sticky top-0 z-10 flex items-center">
           <Button asChild variant="ghost" size="icon">
             <Link href="/">
               <ChevronLeft />
@@ -21,7 +21,7 @@ export default function AboutPage() {
           <div className="w-10"></div>
       </header>
       <main className="p-6 text-center">
-        <div className="bg-white p-8 rounded-[40px] shadow-sm flex flex-col items-center">
+        <div className="bg-card p-8 rounded-[40px] shadow-sm flex flex-col items-center">
             <div className="w-24 h-24 rounded-3xl overflow-hidden bg-slate-100 p-2 border border-slate-200 mb-4">
                 <Image
                 src={logoUrl}
@@ -36,7 +36,7 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-8 space-y-3 text-left">
-            <Link href="/privacy" className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm transition-colors hover:bg-slate-50">
+            <Link href="/privacy" className="flex items-center gap-4 bg-card p-4 rounded-2xl shadow-sm transition-colors hover:bg-slate-50">
                 <div className="p-3 bg-slate-100 rounded-xl">
                     <FileText className="text-slate-500"/>
                 </div>
@@ -46,7 +46,7 @@ export default function AboutPage() {
                 </div>
                 <ChevronLeft className="text-slate-400 rotate-180" />
             </Link>
-            <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm">
+            <div className="flex items-center gap-4 bg-card p-4 rounded-2xl shadow-sm">
                 <div className="p-3 bg-slate-100 rounded-xl">
                     <Copyright className="text-slate-500"/>
                 </div>
@@ -55,7 +55,7 @@ export default function AboutPage() {
                     <p className="text-xs text-slate-500">&copy; {currentYear} S K Education. All rights reserved.</p>
                 </div>
             </div>
-             <div className="flex items-center gap-4 bg-white p-4 rounded-2xl shadow-sm">
+             <div className="flex items-center gap-4 bg-card p-4 rounded-2xl shadow-sm">
                 <div className="p-3 bg-slate-100 rounded-xl">
                     <Code className="text-slate-500"/>
                 </div>
@@ -66,7 +66,7 @@ export default function AboutPage() {
             </div>
         </div>
 
-        <div className="mt-8 text-left bg-white p-6 rounded-2xl shadow-sm">
+        <div className="mt-8 text-left bg-card p-6 rounded-2xl shadow-sm">
             <div className="flex items-center gap-3 mb-4">
                 <div className="p-3 bg-slate-100 rounded-xl">
                     <HelpCircle className="text-slate-500"/>

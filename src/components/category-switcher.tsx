@@ -33,8 +33,8 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
           className={cn(
             'p-5 rounded-[32px] shadow-xl flex flex-col items-center gap-2 transition-all duration-300',
             activeSection === cat.id
-              ? 'bg-white'
-              : 'bg-slate-50 opacity-60'
+              ? 'bg-card'
+              : 'bg-card/60 opacity-60'
           )}
         >
           <div

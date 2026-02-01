@@ -29,8 +29,8 @@ export const TestItem: React.FC<TestItemProps> = ({
   return (
     <Card
       onClick={handleCardClick}
-      className={`bg-white/80 backdrop-blur-sm rounded-[30px] shadow-sm border border-slate-100 overflow-hidden transition-colors ${
-        canAccess ? 'cursor-pointer hover:border-primary/20 hover:bg-white' : ''
+      className={`bg-card/80 backdrop-blur-sm rounded-[30px] shadow-sm border-none overflow-hidden transition-colors ${
+        canAccess ? 'cursor-pointer hover:border-primary/20 hover:bg-card' : ''
       }`}
     >
       <div className="p-6 flex items-center justify-between">
