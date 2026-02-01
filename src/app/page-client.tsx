@@ -69,25 +69,8 @@ export function PageClient() {
   const handlePaymentSuccess = (itemId: string | number) => {
     if (itemToPurchase?.type === 'test') {
         setPurchasedTests(prev => [...prev, itemId as number]);
-        const test = tests.find(t => t.id === itemId);
-        if (test?.link) {
-            window.open(test.link, '_blank');
-        }
     } else if (itemToPurchase?.type === 'note') {
         setPurchasedNotes(prev => [...prev, itemId as string]);
-        const [topicId, noteType] = (itemId as string).split('-');
-        const unit = units.find(u => u.topics.some(t => t.id === topicId));
-        const topic = unit?.topics.find(t => t.id === topicId);
-        if (topic) {
-            const url = noteType === 'short' ? topic.shortNote : topic.revisionNote;
-            if (url) {
-                if (noteType === 'short') {
-                    setActiveContent({ ...topic, mode: 'short' });
-                } else {
-                    setActiveContent({ ...topic, mode: 'revision' });
-                }
-            }
-        }
     }
     setItemToPurchase(null);
   };
@@ -156,7 +139,12 @@ export function PageClient() {
 
       {itemToPurchase && (
         <PaymentModal 
-            item={{id: itemToPurchase.id, title: itemToPurchase.title, price: itemToPurchase.price}}
+            item={{
+                id: itemToPurchase.id, 
+                title: itemToPurchase.title, 
+                price: itemToPurchase.price,
+                type: itemToPurchase.type
+            }}
             onClose={() => setItemToPurchase(null)}
             onPaymentSuccess={handlePaymentSuccess}
         />
