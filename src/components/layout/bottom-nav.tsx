@@ -33,7 +33,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
           <button
             key={item.id}
             onClick={item.action}
-            className="p-4"
+            className="p-4 transition-transform duration-200 ease-in-out active:scale-90"
           >
             <item.icon
               size={22}
@@ -46,7 +46,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({
             />
           </button>
         ))}
-        <Link href="/about" className="p-4">
+        <Link href="/about" className="p-4 transition-transform duration-200 ease-in-out active:scale-90">
           <Info
             size={22}
             className={cn(

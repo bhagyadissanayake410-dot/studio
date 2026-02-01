@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -38,7 +39,7 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
       value={`unit-${unit.id}`}
       className="bg-card/80 backdrop-blur-sm rounded-[30px] shadow-sm border-none overflow-hidden"
     >
-      <AccordionTrigger className="p-6 text-left hover:no-underline">
+      <AccordionTrigger className="p-6 text-left hover:no-underline transition-all duration-200 hover:bg-accent/50 active:scale-[0.99]">
         <div className="flex items-center gap-5">
           <div className="w-12 h-12 rounded-xl flex items-center justify-center font-black text-lg bg-slate-100 text-slate-500 flex-shrink-0">
             {unit.id}
@@ -60,7 +61,7 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
                 {topic.video && (
                   <button
                     onClick={() => onContentSelect(topic, 'video')}
-                    className="p-4 rounded-2xl flex items-center justify-between transition-colors text-left col-span-2 bg-slate-50 border hover:bg-rose-50"
+                    className="p-4 rounded-2xl flex items-center justify-between transition-all duration-200 ease-in-out text-left col-span-2 bg-slate-50 border hover:bg-rose-50 active:scale-95"
                   >
                     <div className="flex items-center gap-3">
                       <div className="p-2 rounded-lg bg-rose-100 text-rose-500">
@@ -77,7 +78,7 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
                 {topic.pdf && (
                   <button
                     onClick={() => onContentSelect(topic, 'theory')}
-                    className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-colors text-left bg-emerald-50/50 border hover:bg-emerald-50"
+                    className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-all duration-200 ease-in-out text-left bg-emerald-50/50 border hover:bg-emerald-50 active:scale-95"
                   >
                     <div className="p-2 rounded-lg bg-emerald-100 text-emerald-600">
                       <FileText size={16} />
@@ -97,7 +98,7 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
                     return (
                       <button
                         onClick={() => onContentSelect(topic, 'short')}
-                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-colors text-left bg-sky-50/50 border hover:bg-sky-50 w-full"
+                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-all duration-200 ease-in-out text-left bg-sky-50/50 border hover:bg-sky-50 w-full active:scale-95"
                       >
                         <div className="flex items-center justify-between w-full">
                            <div className="p-2 rounded-lg bg-sky-100 text-sky-600">
@@ -139,7 +140,7 @@ export const SyllabusItem: React.FC<SyllabusItemProps> = ({
                     return (
                       <button
                         onClick={() => onContentSelect(topic, 'revision')}
-                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-colors text-left bg-purple-50/50 border hover:bg-purple-50 w-full"
+                        className="p-4 rounded-2xl flex flex-col gap-2 items-start transition-all duration-200 ease-in-out text-left bg-purple-50/50 border hover:bg-purple-50 w-full active:scale-95"
                       >
                         <div className="flex items-center justify-between w-full">
                            <div className="p-2 rounded-lg bg-purple-100 text-purple-600">

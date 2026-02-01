@@ -1,3 +1,4 @@
+
 "use client";
 import React from 'react';
 import { PlayCircle, ChevronRight } from 'lucide-react';
@@ -14,7 +15,7 @@ export const VideoItem: React.FC<VideoItemProps> = ({ topic, unitTitle, onSelect
   return (
     <Card
       onClick={() => onSelect(topic)}
-      className="bg-card/80 backdrop-blur-sm rounded-[30px] shadow-sm border-none overflow-hidden transition-colors cursor-pointer hover:border-rose-500/20 hover:bg-card"
+      className="bg-card/80 backdrop-blur-sm rounded-[30px] shadow-sm border-none overflow-hidden transition-all duration-200 cursor-pointer hover:border-rose-500/20 hover:bg-card active:scale-[0.98]"
     >
       <div className="p-6 flex items-center justify-between">
         <div className="flex items-center gap-5">
