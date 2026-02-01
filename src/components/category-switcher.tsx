@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { BookOpen, PlayCircle, Trophy } from 'lucide-react';
+import { BookText, Clapperboard, ClipboardCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface CategorySwitcherProps {
@@ -17,11 +17,11 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
     {
       id: 'syllabus',
       label: 'න්‍යාය',
-      icon: BookOpen,
-      color: 'bg-[#0f172a]',
+      icon: BookText,
+      color: 'bg-sky-600',
     },
-    { id: 'videos', label: 'වීඩියෝ', icon: PlayCircle, color: 'bg-rose-500' },
-    { id: 'tests', label: 'පරීක්ෂණ', icon: Trophy, color: 'bg-blue-600' },
+    { id: 'videos', label: 'වීඩියෝ', icon: Clapperboard, color: 'bg-rose-500' },
+    { id: 'tests', label: 'පරීක්ෂණ', icon: ClipboardCheck, color: 'bg-amber-500' },
   ];
 
   return (
@@ -31,10 +31,10 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
           key={cat.id}
           onClick={() => onSectionChange(cat.id as 'syllabus' | 'videos' | 'tests')}
           className={cn(
-            'p-5 rounded-[32px] shadow-xl flex flex-col items-center gap-2 transition-all duration-300',
+            'p-5 rounded-[32px] shadow-xl flex flex-col items-center gap-2 transition-all duration-300 active:scale-95',
             activeSection === cat.id
               ? 'bg-card'
-              : 'bg-card/60 opacity-60'
+              : 'bg-card/60 opacity-70'
           )}
         >
           <div
