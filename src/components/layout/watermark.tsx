@@ -3,7 +3,7 @@
 import Image from 'next/image';
 
 const logoUrl =
-  'https://raw.githubusercontent.com/skeducation/logo/main/logo.png';
+  'https://storage.googleapis.com/gemini-studio-assets/images/cb60b094-1a6f-45b3-85f7-009a25b8b8a5.jpeg';
 
 export function Watermark() {
   return (
@@ -13,7 +13,7 @@ export function Watermark() {
         alt="Watermark"
         width={500}
         height={500}
-        className="w-[80%] max-w-md opacity-[0.05] grayscale"
+        className="w-[80%] max-w-md opacity-[0.05]"
         style={{ transform: 'rotate(-15deg)' }}
         unoptimized
       />

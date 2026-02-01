@@ -11,7 +11,7 @@ interface AppHeaderProps {
   onAdminClick: () => void;
 }
 
-const logoUrl = 'https://raw.githubusercontent.com/skeducation/logo/main/logo.png';
+const logoUrl = 'https://storage.googleapis.com/gemini-studio-assets/images/cb60b094-1a6f-45b3-85f7-009a25b8b8a5.jpeg';
 
 export const AppHeader: React.FC<AppHeaderProps> = ({
   searchTerm,
@@ -28,7 +28,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               alt="SK Logo"
               width={40}
               height={40}
-              className="w-full h-full object-contain"
+              className="w-full h-full object-cover rounded-md"
             />
           </div>
           <div>
