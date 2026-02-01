@@ -11,7 +11,7 @@ interface AppHeaderProps {
   onAdminClick: () => void;
 }
 
-const logoUrl = 'https://storage.googleapis.com/gemini-studio-assets/images/cb60b094-1a6f-45b3-85f7-009a25b8b8a5.jpeg';
+const logoUrl = 'https://raw.githubusercontent.com/skeducation/logo/main/logo.png';
 
 export const AppHeader: React.FC<AppHeaderProps> = ({
   searchTerm,
