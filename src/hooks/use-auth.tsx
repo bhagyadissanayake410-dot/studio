@@ -39,7 +39,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch (error) {
         console.error('Authentication error:', error);
         // Fallback to anonymous sign-in if custom token fails
-        await signInAnonymously(auth);
+        if (auth) {
+          await signInAnonymously(auth);
+        }
       }
     };
     
