@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -124,7 +125,6 @@ export function PageClient() {
       <BottomNav
         activeSection={activeSection}
         onSectionChange={setActiveSection}
-        onAdminClick={() => setShowAdminLogin(true)}
       />
 
       {showAdminLogin && (

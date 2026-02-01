@@ -1,30 +1,35 @@
+
 "use client";
 
 import React from 'react';
-import { Home, PlayCircle, Trophy, User } from 'lucide-react';
+import { Home, PlayCircle, Trophy, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 interface BottomNavProps {
   activeSection: 'syllabus' | 'videos' | 'tests';
   onSectionChange: (section: 'syllabus' | 'videos' | 'tests') => void;
-  onAdminClick: () => void;
 }
 
 export const BottomNav: React.FC<BottomNavProps> = ({
   activeSection,
   onSectionChange,
-  onAdminClick,
 }) => {
-  const navItems = [
+  const pathname = usePathname();
+
+  const mainNavItems = [
     { id: 'syllabus', icon: Home, action: () => onSectionChange('syllabus') },
     { id: 'videos', icon: PlayCircle, action: () => onSectionChange('videos') },
     { id: 'tests', icon: Trophy, action: () => onSectionChange('tests') },
-    { id: 'profile', icon: User, action: onAdminClick },
   ];
+
+  const isAboutActive = pathname.startsWith('/about') || pathname.startsWith('/privacy');
+
   return (
     <nav className="fixed bottom-0 left-0 right-0 p-2 z-40 sm:bottom-4 sm:left-1/2 sm:-translate-x-1/2 sm:w-auto">
-      <div className="bg-[#0f172a] rounded-[28px] shadow-2xl flex items-center justify-around px-8 h-18 min-w-[320px] max-w-md mx-auto">
-        {navItems.map((item) => (
+      <div className="bg-[#0f172a] rounded-[28px] shadow-2xl flex items-center justify-around px-6 h-18 min-w-[320px] max-w-md mx-auto">
+        {mainNavItems.map((item) => (
           <button
             key={item.id}
             onClick={item.action}
@@ -34,13 +39,22 @@ export const BottomNav: React.FC<BottomNavProps> = ({
               size={22}
               className={cn(
                 'transition-colors',
-                activeSection === item.id
+                activeSection === item.id && pathname === '/'
                   ? 'text-sky-400'
                   : 'text-slate-500'
               )}
             />
           </button>
         ))}
+        <Link href="/about" className="p-4">
+          <Info
+            size={22}
+            className={cn(
+              'transition-colors',
+              isAboutActive ? 'text-sky-400' : 'text-slate-500'
+            )}
+          />
+        </Link>
       </div>
     </nav>
   );
