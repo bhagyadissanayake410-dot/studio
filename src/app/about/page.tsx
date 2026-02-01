@@ -1,7 +1,7 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, FileText, Code, Copyright } from 'lucide-react';
+import { ChevronLeft, FileText, Code, Copyright, HelpCircle } from 'lucide-react';
 import Image from 'next/image';
 
 const logoUrl = 'https://raw.githubusercontent.com/skeducation/logo/main/logo.png';
@@ -10,7 +10,7 @@ export default function AboutPage() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 pb-12">
        <header className="bg-white p-4 shadow-sm sticky top-0 z-10 flex items-center">
           <Button asChild variant="ghost" size="icon">
             <Link href="/">
@@ -63,6 +63,31 @@ export default function AboutPage() {
                     <h3 className="font-bold text-slate-800">Developer</h3>
                     <p className="text-xs text-slate-500">Sanjeewa Kanduboda Arachchi | B B & S THECH</p>
                 </div>
+            </div>
+        </div>
+
+        <div className="mt-8 text-left bg-white p-6 rounded-2xl shadow-sm">
+            <div className="flex items-center gap-3 mb-4">
+                <div className="p-3 bg-slate-100 rounded-xl">
+                    <HelpCircle className="text-slate-500"/>
+                </div>
+                <h2 className="font-bold text-base text-slate-800">යෙදුම භාවිතා කරන්නේ කෙසේද? (How to Use)</h2>
+            </div>
+            <div className="text-sm text-slate-700 space-y-4">
+                <p>
+                මෙම යෙදුම 2026 A/L ආර්ථික විද්‍යාව හදාරන සිසුන් සඳහා නිර්මාණය කර ඇත.
+                </p>
+                <ul className="list-disc list-inside pl-4 space-y-2">
+                <li>
+                    <b>න්‍යාය (Syllabus):</b> මෙහිදී ඔබට විෂය නිර්දේශයට අදාළ සියලුම පාඩම් ඒකක සොයාගත හැක. එක් එක් පාඩම සඳහා Theory Notes, Short Notes, සහ Revision Notes ලබා ගත හැක. සමහර සටහන් සඳහා ගෙවීමක් කිරීමට අවශ්‍ය විය හැක.
+                </li>
+                <li>
+                    <b>වීඩියෝ (Videos):</b> සියලුම පාඩම් වලට අදාළ වීඩියෝ පාඩම් මෙතනින් නරඹන්න.
+                </li>
+                <li>
+                    <b>පරීක්ෂණ (Tests):</b> ඔබේ දැනුම පරීක්ෂා කර ගැනීම සඳහා ඒකක පරීක්ෂණ සහ ආදර්ශ ප්‍රශ්න පත්‍ර මෙහි අන්තර්ගත වේ. සමහර ප්‍රශ්න පත්‍ර සඳහා ගෙවීමක් කිරීමට අවශ්‍ය විය හැක.
+                </li>
+                </ul>
             </div>
         </div>
       </main>

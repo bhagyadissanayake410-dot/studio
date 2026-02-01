@@ -89,29 +89,13 @@ export default function PrivacyPolicyPage() {
           You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.
         </p>
 
-        <h2 className="font-bold text-base text-slate-800 pt-4">යෙදුම භාවිතා කරන්නේ කෙසේද? (How to Use This App)</h2>
-        <p>
-          මෙම යෙදුම 2026 A/L ආර්ථික විද්‍යාව හදාරන සිසුන් සඳහා නිර්මාණය කර ඇත.
-        </p>
-        <ul className="list-disc list-inside pl-4 space-y-2">
-          <li>
-            <b>න්‍යාය (Syllabus):</b> මෙහිදී ඔබට විෂය නිර්දේශයට අදාළ සියලුම පාඩම් ඒකක සොයාගත හැක. එක් එක් පාඩම සඳහා Theory Notes, Short Notes, සහ Revision Notes ලබා ගත හැක. සමහර සටහන් සඳහා ගෙවීමක් කිරීමට අවශ්‍ය විය හැක.
-          </li>
-          <li>
-            <b>වීඩියෝ (Videos):</b> සියලුම පාඩම් වලට අදාළ වීඩියෝ පාඩම් මෙතනින් නරඹන්න.
-          </li>
-          <li>
-            <b>පරීක්ෂණ (Tests):</b> ඔබේ දැනුම පරීක්ෂා කර ගැනීම සඳහා ඒකක පරීක්ෂණ සහ ආදර්ශ ප්‍රශ්න පත්‍ර මෙහි අන්තර්ගත වේ. සමහර ප්‍රශ්න පත්‍ර සඳහා ගෙවීමක් කිරීමට අවශ්‍ය විය හැක.
-          </li>
-        </ul>
-
         <h2 className="font-bold text-base text-slate-800 pt-4">Contact Us</h2>
          <p>
           If you have any questions about this Privacy Policy, please contact us:
         </p>
         <ul className="list-disc list-inside pl-4">
-            <li>By email: s.kanduboda@gmail.com</li>
-            <li>By phone number: 0775510106</li>
+            <li>By email: sanjeewakanduboda@gmail.com</li>
+            <li>By phone number: 0770331293</li>
         </ul>
 
       </main>
