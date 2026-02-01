@@ -77,7 +77,7 @@ export function PageClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] pb-28 font-sans relative overflow-x-hidden">
+    <div className="min-h-screen pb-28 font-sans relative overflow-x-hidden">
       <Watermark />
 
       <AppHeader

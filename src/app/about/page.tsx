@@ -10,7 +10,7 @@ export default function AboutPage() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-12">
+    <div className="min-h-screen pb-12">
        <header className="bg-white p-4 shadow-sm sticky top-0 z-10 flex items-center">
           <Button asChild variant="ghost" size="icon">
             <Link href="/">
