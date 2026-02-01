@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -31,10 +32,11 @@ export const CategorySwitcher: React.FC<CategorySwitcherProps> = ({
           key={cat.id}
           onClick={() => onSectionChange(cat.id as 'syllabus' | 'videos' | 'tests')}
           className={cn(
-            'p-5 rounded-[32px] shadow-xl flex flex-col items-center gap-2 transition-all duration-300 active:scale-95',
+            'p-5 rounded-[32px] flex flex-col items-center gap-2 transition-all duration-300 bg-background',
+            'active:scale-95',
             activeSection === cat.id
-              ? 'bg-card'
-              : 'bg-card/60 opacity-70'
+              ? 'shadow-[5px_5px_10px_hsl(var(--border)),_-5px_-5px_10px_hsl(var(--card))]'
+              : 'shadow-[inset_4px_4px_8px_hsl(var(--border)),_inset_-4px_-4px_8px_hsl(var(--card))] opacity-80'
           )}
         >
           <div
