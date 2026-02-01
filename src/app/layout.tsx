@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'EconMaster SK',
   description: 'Economics learning platform for 2026 A/L students.',
   viewport: 'width=device-width, initial-scale=1',
+  icons: {
+    icon: 'https://raw.githubusercontent.com/skeducation/logo/main/logo.png',
+  },
 };
 
 export default function RootLayout({
