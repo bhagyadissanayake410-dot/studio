@@ -1,0 +1,103 @@
+"use client";
+
+import React, { useState } from 'react';
+import { useData } from '@/hooks/use-data';
+import type { Topic, SyllabusUnit, Test } from '@/lib/types';
+import { AppHeader } from '@/components/layout/app-header';
+import { Watermark } from '@/components/layout/watermark';
+import { CategorySwitcher } from '@/components/category-switcher';
+import { SyllabusList } from '@/components/syllabus/syllabus-list';
+import { TestList } from '@/components/tests/test-list';
+import { BottomNav } from '@/components/layout/bottom-nav';
+import { AdminLoginModal } from '@/components/admin/admin-login-modal';
+import { AdminPanel } from '@/components/admin/admin-panel';
+import { ContentViewer } from '@/components/content-viewer';
+import { Skeleton } from '@/components/ui/skeleton';
+
+type ActiveContent = Topic & {
+  mode: 'video' | 'theory' | 'short' | 'revision';
+};
+
+export function PageClient() {
+  const { units, tests, loading: dataLoading, ...dataActions } = useData();
+  const [activeSection, setActiveSection] = useState<'syllabus' | 'tests'>(
+    'syllabus'
+  );
+  const [searchTerm, setSearchTerm] = useState('');
+  const [activeContent, setActiveContent] = useState<ActiveContent | null>(
+    null
+  );
+  const [showAdminLogin, setShowAdminLogin] = useState(false);
+  const [showAdmin, setShowAdmin] = useState(false);
+
+  const filteredItems = (
+    activeSection === 'syllabus' ? units : tests
+  ).filter((i) => i.title?.toLowerCase().includes(searchTerm.toLowerCase()));
+
+  const handleAdminLoginSuccess = () => {
+    setShowAdminLogin(false);
+    setShowAdmin(true);
+  };
+  
+  const handleContentSelect = (topic: Topic, mode: ActiveContent['mode']) => {
+    setActiveContent({ ...topic, mode });
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f8fafc] pb-28 font-sans relative overflow-x-hidden">
+      <Watermark />
+
+      <AppHeader
+        searchTerm={searchTerm}
+        onSearchChange={(e) => setSearchTerm(e.target.value)}
+        onAdminClick={() => setShowAdminLogin(true)}
+      />
+
+      <div className="px-6 -mt-10 relative z-20">
+        <CategorySwitcher
+          activeSection={activeSection}
+          onSectionChange={setActiveSection}
+        />
+      </div>
+
+      <main className="px-6 mt-12 space-y-4 relative z-10">
+        {dataLoading ? (
+          <div className="space-y-4">
+            <Skeleton className="h-24 w-full rounded-[30px]" />
+            <Skeleton className="h-24 w-full rounded-[30px]" />
+            <Skeleton className="h-24 w-full rounded-[30px]" />
+          </div>
+        ) : activeSection === 'syllabus' ? (
+          <SyllabusList
+            units={filteredItems as SyllabusUnit[]}
+            onContentSelect={handleContentSelect}
+          />
+        ) : (
+          <TestList tests={filteredItems as Test[]} />
+        )}
+      </main>
+
+      <BottomNav
+        activeSection={activeSection}
+        onSectionChange={setActiveSection}
+        onAdminClick={() => setShowAdminLogin(true)}
+      />
+
+      {showAdminLogin && (
+        <AdminLoginModal
+          onLogin={handleAdminLoginSuccess}
+          onClose={() => setShowAdminLogin(false)}
+        />
+      )}
+      
+      {showAdmin && <AdminPanel onClose={() => setShowAdmin(false)} />}
+
+      {activeContent && (
+        <ContentViewer
+          content={activeContent}
+          onClose={() => setActiveContent(null)}
+        />
+      )}
+    </div>
+  );
+}

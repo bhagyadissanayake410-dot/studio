@@ -1,0 +1,126 @@
+"use client";
+import React, { useState } from 'react';
+import { useData } from '@/hooks/use-data';
+import type { Test } from '@/lib/types';
+import { Plus, Trash2, Save } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+
+export const TestEditor = () => {
+  const { tests, addTest, updateTest, deleteTest } = useData();
+  const [selectedItem, setSelectedItem] = useState<Test | null>(null);
+  const [isAdding, setIsAdding] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const [testTitle, setTestTitle] = useState('');
+  const [testSub, setTestSub] = useState('');
+  const [testId, setTestId] = useState('');
+  const [testLink, setTestLink] = useState('');
+
+  const resetForm = () => {
+    setSelectedItem(null);
+    setIsAdding(false);
+    setTestTitle('');
+    setTestSub('');
+    setTestId('');
+    setTestLink('');
+  };
+
+  const handleSelectForEdit = (test: Test) => {
+    setSelectedItem(test);
+    setIsAdding(false);
+    setTestId(test.id.toString());
+    setTestTitle(test.title);
+    setTestSub(test.sub);
+    setTestLink(test.link);
+  };
+
+  const handleSelectForAdd = () => {
+    const newId = tests.length > 0 ? Math.max(...tests.map(t => t.id)) + 1 : 1;
+    resetForm();
+    setIsAdding(true);
+    setTestId(newId.toString());
+  };
+  
+  const handleSave = async () => {
+    if (!testId || !testTitle) {
+        alert("Test ID and Title are required.");
+        return;
+    }
+    setLoading(true);
+    const data: Test = { id: parseInt(testId), title: testTitle, sub: testSub, link: testLink };
+    try {
+        if (isAdding) {
+            await addTest(data);
+        } else if (selectedItem) {
+            await updateTest(selectedItem.id, data);
+        }
+        alert("Success!");
+        resetForm();
+    } catch(err) {
+        console.error(err);
+        alert("An error occurred.");
+    } finally {
+        setLoading(false);
+    }
+  };
+
+  if (isAdding || selectedItem) {
+    return (
+        <div className="space-y-4">
+            <div className="flex justify-between items-center mb-2">
+                <h4 className="font-bold font-headline text-[#0f172a]">{isAdding ? 'Add New Test' : 'Edit Test'}</h4>
+                <Button variant="link" onClick={resetForm} className="text-rose-500 h-auto p-0">Cancel</Button>
+            </div>
+            <div className="grid grid-cols-4 gap-3">
+                <Input type="number" value={testId} onChange={e => setTestId(e.target.value)} className="p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="ID" />
+                <Input value={testTitle} onChange={e => setTestTitle(e.target.value)} className="col-span-3 p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="Test Title" />
+            </div>
+            <Input value={testSub} onChange={e => setTestSub(e.target.value)} className="w-full p-4 bg-slate-100 rounded-2xl text-sm font-bold h-auto" placeholder="Subtitle (e.g. ප්‍රශ්න 20)" />
+            <Input value={testLink} onChange={e => setTestLink(e.target.value)} className="w-full p-4 bg-slate-100 rounded-2xl text-sm h-auto" placeholder="Test URL" />
+            
+            <Button onClick={handleSave} disabled={loading} className="w-full h-auto py-5 bg-[#0f172a] text-white rounded-[25px] font-black shadow-xl text-base">
+                <Save size={18} className="inline mr-2" /> {loading ? "Saving..." : "Save Test Data"}
+            </Button>
+        </div>
+    )
+  }
+
+  return (
+    <div className="space-y-4">
+      <Button
+        onClick={handleSelectForAdd}
+        className="w-full h-auto p-4 border-2 border-dashed border-sky-200 rounded-2xl text-sky-500 font-bold flex items-center justify-center gap-2 hover:bg-sky-50 bg-transparent shadow-none"
+      >
+        <Plus size={20} /> Add New Test
+      </Button>
+      {tests.map((test) => (
+        <div
+          key={test.id}
+          className="p-4 rounded-2xl border border-slate-100 bg-slate-50/50 flex justify-between items-center"
+        >
+          <div
+            className="flex-1 cursor-pointer"
+            onClick={() => handleSelectForEdit(test)}
+          >
+            <span className="text-xs text-slate-400 font-bold">
+              ID {test.id}
+            </span>
+            <h4 className="text-sm font-bold text-slate-800">{test.title}</h4>
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() =>
+              window.confirm('Are you sure you want to delete this test?') &&
+              deleteTest(test.id)
+            }
+            className="text-slate-300 hover:text-rose-500 h-8 w-8"
+          >
+            <Trash2 size={18} />
+          </Button>
+        </div>
+      ))}
+    </div>
+  );
+};
