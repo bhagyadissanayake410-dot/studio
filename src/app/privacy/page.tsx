@@ -106,9 +106,13 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         <h2 className="font-bold text-base text-slate-800 pt-4">Contact Us</h2>
-        <p>
-          If you have any questions about this Privacy Policy, please contact us.
+         <p>
+          If you have any questions about this Privacy Policy, please contact us:
         </p>
+        <ul className="list-disc list-inside pl-4">
+            <li>By email: s.kanduboda@gmail.com</li>
+            <li>By phone number: 0775510106</li>
+        </ul>
 
       </main>
     </div>
