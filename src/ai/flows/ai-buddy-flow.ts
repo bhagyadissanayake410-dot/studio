@@ -26,11 +26,13 @@ const AIBuddyInputSchema = z.object({
 const AIBuddyOutputSchema = z.string();
 
 export async function askAIBuddy(history: Message[]): Promise<string> {
-  const { output } = await aiBuddyFlow({ history });
+  const output = await aiBuddyFlow({ history });
   return output || 'Sorry, I could not generate a response.';
 }
 
-const prompt = `You are EconBuddy, an expert and friendly economics tutor.
+const econBuddyPrompt = ai.definePrompt({
+  name: 'econBuddyPrompt',
+  system: `You are EconBuddy, an expert and friendly economics tutor.
 Your audience is Sri Lankan G.C.E. Advanced Level (A/L) students.
 Your primary goal is to explain complex economic topics in a simple, clear, and encouraging manner.
 You must adapt your language (English or Sinhala) to match the user's language in their last question.
@@ -38,7 +40,8 @@ When explaining concepts, use examples relevant to the Sri Lankan economy and co
 Keep your answers concise and directly related to the user's question.
 Do not answer questions outside the scope of A/L Economics. If asked, politely state that you can only help with economics topics.
 
-Begin the conversation by introducing yourself and asking how you can help.`;
+Begin the conversation by introducing yourself and asking how you can help.`,
+});
 
 const aiBuddyFlow = ai.defineFlow(
   {
@@ -47,11 +50,13 @@ const aiBuddyFlow = ai.defineFlow(
     outputSchema: AIBuddyOutputSchema,
   },
   async ({ history }) => {
-    const response = await ai.generate({
-      prompt: prompt,
+    // The history contains the full conversation. We generate a response
+    // using our defined prompt, which includes the system instructions.
+    const response = await econBuddyPrompt.generate({
       history: history,
     });
 
-    return response.text;
+    // Ensure we always return a string to satisfy the schema.
+    return response.text ?? 'Sorry, I could not generate a response.';
   }
 );
