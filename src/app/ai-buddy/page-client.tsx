@@ -14,11 +14,16 @@ import {
   Loader2,
   Sparkles,
 } from 'lucide-react';
-import { askAIBuddy, type Message } from '@/ai/flows/ai-buddy-flow';
+import {
+  askAIBuddy,
+  type Message,
+  type AIBuddyOutput,
+} from '@/ai/flows/ai-buddy-flow';
 import { cn } from '@/lib/utils';
 import { Watermark } from '@/components/layout/watermark';
 
-const logoUrl = 'https://raw.githubusercontent.com/skeducation/logo/main/logo.png';
+const logoUrl =
+  'https://raw.githubusercontent.com/skeducation/logo/main/logo.png';
 
 export function AIBuddyClient() {
   const [messages, setMessages] = useState<Message[]>([
@@ -68,11 +73,10 @@ export function AIBuddyClient() {
     setIsLoading(true);
 
     try {
-      const response = await askAIBuddy(newMessages);
+      const response: AIBuddyOutput = await askAIBuddy(newMessages);
       const botMessage: Message = {
         role: 'model',
         content: response.text,
-        audio: response.audio,
       };
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
