@@ -37,9 +37,7 @@ export async function askAIBuddy(history: Message[]): Promise<AIBuddyOutput> {
   return output;
 }
 
-const econBuddyPrompt = ai.definePrompt({
-  name: 'econBuddyPrompt',
-  system: `You are EconBuddy, an expert and friendly economics tutor.
+const systemPrompt = `You are EconBuddy, an expert and friendly economics tutor.
 Your audience is Sri Lankan G.C.E. Advanced Level (A/L) students.
 Your primary goal is to explain complex economic topics in a simple, clear, and encouraging manner.
 You must adapt your language (English or Sinhala) to match the user's language in their last question.
@@ -47,8 +45,7 @@ When explaining concepts, use examples relevant to the Sri Lankan economy and co
 Keep your answers concise and directly related to the user's question.
 Do not answer questions outside the scope of A/L Economics. If asked, politely state that you can only help with economics topics.
 
-Begin the conversation by introducing yourself and asking how you can help.`,
-});
+Begin the conversation by introducing yourself and asking how you can help.`;
 
 const aiBuddyFlow = ai.defineFlow(
   {
@@ -58,11 +55,13 @@ const aiBuddyFlow = ai.defineFlow(
   },
   async ({ history }) => {
     // The history contains the full conversation. We generate a response
-    // using our defined prompt, which includes the system instructions.
-    const response = await econBuddyPrompt({
+    // using the system prompt and the conversation history.
+    const response = await ai.generate({
+      system: systemPrompt,
       history: history,
     });
-    const textResponse = response.text ?? 'Sorry, I could not generate a response.';
+    const textResponse =
+      response.text ?? 'Sorry, I could not generate a response.';
 
     if (!textResponse) {
       return { text: 'Sorry, I could not generate a response.' };
