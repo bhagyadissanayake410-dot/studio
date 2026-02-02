@@ -31,6 +31,7 @@ export function AIBuddyClient() {
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -38,6 +39,20 @@ export function AIBuddyClient() {
         top: scrollAreaRef.current.scrollHeight,
         behavior: 'smooth',
       });
+    }
+
+    const lastMessage = messages[messages.length - 1];
+    if (
+      lastMessage?.role === 'model' &&
+      lastMessage.audio &&
+      audioRef.current
+    ) {
+      if (audioRef.current.src !== lastMessage.audio) {
+        audioRef.current.src = lastMessage.audio;
+        audioRef.current
+          .play()
+          .catch((e) => console.error('Audio playback failed', e));
+      }
     }
   }, [messages]);
 
@@ -54,7 +69,11 @@ export function AIBuddyClient() {
 
     try {
       const response = await askAIBuddy(newMessages);
-      const botMessage: Message = { role: 'model', content: response };
+      const botMessage: Message = {
+        role: 'model',
+        content: response.text,
+        audio: response.audio,
+      };
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
       console.error('AI Buddy Error:', error);
@@ -162,6 +181,7 @@ export function AIBuddyClient() {
           </form>
         </div>
       </main>
+      <audio ref={audioRef} className="hidden" />
     </div>
   );
 }

@@ -1,17 +1,20 @@
 'use server';
 /**
- * @fileOverview An AI tutor for economics.
+ * @fileOverview An AI tutor for economics with text-to-speech capabilities.
  *
  * - askAIBuddy - A function that handles the AI tutor chat process.
- * - Message - The type for a single chat message.
+ * - Message - The type for a single chat message, including optional audio.
+ * - AIBuddyOutput - The output type for the AI flow.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
+import wav from 'wav';
 
 export interface Message {
   role: 'user' | 'model';
   content: string;
+  audio?: string;
 }
 
 const AIBuddyInputSchema = z.object({
@@ -23,11 +26,15 @@ const AIBuddyInputSchema = z.object({
   ),
 });
 
-const AIBuddyOutputSchema = z.string();
+const AIBuddyOutputSchema = z.object({
+  text: z.string(),
+  audio: z.string().optional(),
+});
+export type AIBuddyOutput = z.infer<typeof AIBuddyOutputSchema>;
 
-export async function askAIBuddy(history: Message[]): Promise<string> {
+export async function askAIBuddy(history: Message[]): Promise<AIBuddyOutput> {
   const output = await aiBuddyFlow({ history });
-  return output || 'Sorry, I could not generate a response.';
+  return output;
 }
 
 const econBuddyPrompt = ai.definePrompt({
@@ -55,8 +62,71 @@ const aiBuddyFlow = ai.defineFlow(
     const response = await econBuddyPrompt({
       history: history,
     });
+    const textResponse = response.text ?? 'Sorry, I could not generate a response.';
 
-    // Ensure we always return a string to satisfy the schema.
-    return response.text ?? 'Sorry, I could not generate a response.';
+    if (!textResponse) {
+      return { text: 'Sorry, I could not generate a response.' };
+    }
+
+    try {
+      const { media } = await ai.generate({
+        model: 'googleai/gemini-2.5-flash-preview-tts',
+        config: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName: 'Algenib' },
+            },
+          },
+        },
+        prompt: textResponse,
+      });
+
+      if (!media) {
+        return { text: textResponse };
+      }
+
+      const audioBuffer = Buffer.from(
+        media.url.substring(media.url.indexOf(',') + 1),
+        'base64'
+      );
+      const wavBase64 = await toWav(audioBuffer);
+
+      return {
+        text: textResponse,
+        audio: 'data:audio/wav;base64,' + wavBase64,
+      };
+    } catch (e) {
+      console.error('TTS generation failed', e);
+      // Return text only if TTS fails
+      return { text: textResponse };
+    }
   }
 );
+
+async function toWav(
+  pcmData: Buffer,
+  channels = 1,
+  rate = 24000,
+  sampleWidth = 2
+): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const writer = new wav.Writer({
+      channels,
+      sampleRate: rate,
+      bitDepth: sampleWidth * 8,
+    });
+
+    let bufs = [] as any[];
+    writer.on('error', reject);
+    writer.on('data', function (d) {
+      bufs.push(d);
+    });
+    writer.on('end', function () {
+      resolve(Buffer.concat(bufs).toString('base64'));
+    });
+
+    writer.write(pcmData);
+    writer.end();
+  });
+}
