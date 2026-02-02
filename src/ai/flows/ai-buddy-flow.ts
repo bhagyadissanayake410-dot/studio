@@ -52,7 +52,7 @@ const aiBuddyFlow = ai.defineFlow(
   async ({ history }) => {
     // The history contains the full conversation. We generate a response
     // using our defined prompt, which includes the system instructions.
-    const response = await econBuddyPrompt.generate({
+    const response = await econBuddyPrompt({
       history: history,
     });
 
