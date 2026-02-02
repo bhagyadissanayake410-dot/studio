@@ -50,7 +50,6 @@ const aiBuddyFlow = ai.defineFlow(
     const response = await ai.generate({
       prompt: prompt,
       history: history,
-      model: 'googleai/gemini-2.5-flash',
     });
 
     return response.text;
