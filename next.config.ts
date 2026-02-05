@@ -35,7 +35,12 @@ const nextConfig: NextConfig = {
         hostname: 'storage.googleapis.com',
         pathname: '/**',
       },
-    ],
+    ],/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: 'export', // මේක අනිවාර්යයි
+};
+
+export default nextConfig;
   },
 };
 
